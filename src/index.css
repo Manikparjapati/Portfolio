@@ -1,0 +1,291 @@
+/* SecureCDP Style Guide - CSS Implementation */
+/* ============================================================ */
+/* FONT CONFIGURATION */
+/* ============================================================ */
+
+/* Custom Font Imports (if using local fonts) */
+/* Uncomment and adjust paths as needed */
+/*
+@font-face {
+  font-family: 'Monasans';
+  src: url('/fonts/Monasans.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'New Kansas';
+  src: url('/fonts/NewKansas.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat.woff2') format('woff2');
+  font-display: swap;
+}
+*/
+
+/* ============================================================ */
+/* BASE TYPOGRAPHY - Global Styles */
+/* ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-black);
+  font-family: "Monasans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow:hidden;
+}
+
+.app-containier,.page-wrapper{
+  height:100vh;
+  width:100%;
+  position:relative
+}
+
+.page-wrapper{
+  padding: 2rem 2rem;
+}
+
+/* ============================================================ */
+/* LAYOUT CONTAINERS */
+/* ============================================================ */
+
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background-color: var(--color-offwhite);
+}
+
+:root {
+  /* Text Colors */
+ --color-black: black;
+  --color-orange: #f5693c;
+  --border-radius-m: .75em;
+  --color-lightgreen: #e6fab9;
+  --color-offwhite: #f0ebe6;
+  --color-darkgrey: #2d2d2d;
+  --color-darkblue: #4b69f0;
+  --color-green: #2d7864;
+  --color-blue: #82a0ff;
+  --color-maroonred: #a0325a;
+
+  /* Typography Scale */
+  --font-size-tiny: 0.75rem;
+  --font-size-small: 0.875rem;
+  --font-size-regular: 1rem;
+  --font-size-medium: 1.25rem;
+  --font-size-large: 1.5rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --font-size-4xl: 3rem;
+  --font-size-5xl: 3.5rem;
+  --font-size-6xl: 4rem;
+  --font-size-7xl: 6rem;
+  --font-size-lg: 1.125rem;
+
+  /* Line Heights */
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.2;
+  --line-height-relaxed: 1.5;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.72px;
+  --tracking-normal: -0.48px;
+  --tracking-wide: -0.01em;
+}
+
+
+.font-family-primary {
+  font-family: "Monasans", Arial, sans-serif;
+}
+
+.font-family-heading {
+  font-family: "New Kansas", sans-serif;
+}
+
+/* ============================================================ */
+/* HEADING STYLES (h1-h6) */
+/* ============================================================ */
+
+/* H1 - Large Headings */
+h1,
+.heading-style-h1,
+.h1 {
+  font-size: var(--font-size-6xl);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-tight);
+  font-family: "New Kansas", sans-serif;
+  margin: 0 0 1rem 0;
+}
+
+/* H2 - Medium Headings */
+h2,
+.heading-style-h2,
+.h2 {
+  font-size: var(--font-size-4xl);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-normal);
+  font-family: "New Kansas", sans-serif;
+  margin: 0 0 0.875rem 0;
+}
+
+/* H3 - Normal Headings */
+h3,
+.heading-style-h3,
+.h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: var(--line-height-normal);
+  font-family: "Monasans", Arial, sans-serif;
+  margin: 0 0 0.75rem 0;
+}
+
+/* H4 - Small Headings */
+h4,
+.heading-style-h4,
+.h4 {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: var(--line-height-relaxed);
+  font-family: "Monasans", Arial, sans-serif;
+  margin: 0 0 0.75rem 0;
+}
+
+/* H5 - Smaller Headings */
+h5,
+.heading-style-h5,
+.h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: var(--line-height-relaxed);
+  font-family: "Monasans", Arial, sans-serif;
+  margin: 0 0 0.5rem 0;
+}
+
+/* H6 - Smallest Heading */
+h6,
+.heading-style-h6,
+.h6 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: var(--line-height-relaxed);
+  font-family: "Monasans", Arial, sans-serif;
+  margin: 0 0 0.5rem 0;
+}
+
+/* ============================================================ */
+/* TEXT SIZE UTILITY CLASSES */
+/* ============================================================ */
+
+/* Text Size Classes */
+.text-size-tiny {
+  font-size: var(--font-size-tiny);
+}
+
+.text-size-small {
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  font-family: "Monasans", Arial, sans-serif;
+}
+
+.text-size-regular {
+  font-size: var(--font-size-regular);
+  font-weight: 500;
+  letter-spacing: -0.16px;
+  font-family: "Monasans", Arial, sans-serif;
+}
+
+.text-size-medium {
+  font-size: var(--font-size-medium);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  font-family: "Monasans", Arial, sans-serif;
+}
+
+.text-size-large {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  font-family: "Monasans", Arial, sans-serif;
+}
+
+/* ============================================================ */
+/* FONT WEIGHT UTILITY CLASSES */
+/* ============================================================ */
+
+.text-weight-light {
+  font-weight: 300;
+}
+
+.text-weight-normal {
+  font-weight: 400;
+}
+
+.text-weight-medium {
+  font-weight: 500;
+}
+
+.text-weight-semibold {
+  font-weight: 600;
+}
+
+.text-weight-bold {
+  font-weight: 700;
+}
+
+.text-weight-xbold {
+  font-weight: 800;
+}
+
+.container {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  max-width: 120rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   Responsive Typography
+   ============================================ */
+
+@media (max-width: 768px) {
+  h1,
+  .heading-style-h1 {
+    font-size: 3rem;
+  }
+
+  h2,
+  .heading-style-h2 {
+    font-size: 2.5rem;
+  }
+
+  h3,
+  .heading-style-h3 {
+    font-size: 2rem;
+  }
+
+  .text-size-regular {
+    font-size: 0.875rem;
+  }
+
+  .text-size-medium {
+    font-size: 1rem;
+  }
+
+  .text-size-large {
+    font-size: 1.25rem;
+  }
+}
