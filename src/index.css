@@ -121,7 +121,7 @@ a{
 
 .page-wrapper{
   height:100%;
-  padding:2rem;
+  padding-left: 2rem;
   display:flex;
   gap:2rem;
 }
@@ -131,6 +131,7 @@ a{
   display:flex;
   flex-direction:column;
   gap:2rem;
+  position:relative;
   flex:1;
   min-width:0;
 }
@@ -162,6 +163,7 @@ a{
   --font-size-6xl: 4rem;
   --font-size-7xl: 6rem;
   --font-size-lg: 1.125rem;
+  --sidebar-width:16rem;
 
   /* Line Heights */
   --line-height-tight: 1.1;
@@ -377,4 +379,11 @@ h6,
   .text-size-large {
     font-size: 1.25rem;
   }
+}
+
+.top-scroll-hide{
+      backdrop-filter: blur(10px);
+      position:fixed;
+      inset:0% 0% auto 0%;
+      height:2.5rem;
 }

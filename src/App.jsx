@@ -7,28 +7,40 @@ import "./index.css";
 
 const pageNames = ["home", "about", "project"];
 
-const getPageFromHash = () => {
-  const page = window.location.hash.slice(1).toLowerCase();
+const getPageFromPath = () => {
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  const page = path.split("/").pop();
   return pageNames.includes(page) ? page : "home";
 };
 
 function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromHash);
+  const [currentPage, setCurrentPage] = useState(getPageFromPath);
 
   useEffect(() => {
-    const handleHashChange = () => setCurrentPage(getPageFromHash());
-    window.addEventListener("hashchange", handleHashChange);
+    const handlePopState = () => setCurrentPage(getPageFromPath());
+    window.addEventListener("popstate", handlePopState);
 
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  const navigateToPage = (page) => {
+    const path = `/${page}`;
+
+    if (window.location.pathname !== path) {
+      window.history.pushState({ page }, "", path);
+    }
+
+    setCurrentPage(page);
+  };
 
   return (
     <div className="app-container">
       <div className="page-wrapper">
-        <Sidebar activePage={currentPage} />
+        <Sidebar activePage={currentPage} onNavigate={navigateToPage} />
         <div className="page-content">
-          <Topbar />
           <ScrollArea>
+            <div className="top-scroll-hide"></div>
+            <Topbar />
             <Pages page={currentPage} />
           </ScrollArea>
         </div>

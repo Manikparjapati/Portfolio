@@ -15,7 +15,7 @@ const Topbar = () => {
     <header className="topbar">
       <label className="topbar-search">
         <Search size={16} aria-hidden="true" />
-        <input type="search" placeholder="Craft a quote for Meridian Trust..." />
+        <input type="search" placeholder="Search anything..." />
         <kbd>⌘K</kbd>
       </label>
 

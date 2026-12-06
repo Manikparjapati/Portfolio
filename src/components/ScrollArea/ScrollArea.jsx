@@ -47,7 +47,7 @@ const ScrollArea = ({ children }) => {
     window.clearTimeout(hideTimerRef.current);
     hideTimerRef.current = window.setTimeout(() => {
       setScrollbar((current) => ({ ...current, isVisible: false }));
-    }, 500);
+    }, 2000);
   }, []);
 
   const handleScroll = () => {

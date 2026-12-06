@@ -5,7 +5,8 @@
   max-width: 90rem;
   min-height: 100%;
   margin: 0 auto;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding-top: 10rem;
+  padding-bottom: 10rem;
   color: var(--color-offwhite);
 }
 

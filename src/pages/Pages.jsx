@@ -17,6 +17,18 @@ const pageContent = {
         title: "Currently",
         description: "Exploring new ways to build polished interfaces and better web experiences.",
       },
+      {
+        title: "Featured Work",
+        description: "A curated look at selected projects, experiments, and ideas from my portfolio.",
+      },
+      {
+        title: "Core Strengths",
+        description: "Highlight the parts of the creative and development process you enjoy most.",
+      },
+      {
+        title: "Let's Connect",
+        description: "Have an idea or collaboration in mind? Add your preferred contact details here.",
+      },
     ],
   },
   about: {
@@ -35,6 +47,18 @@ const pageContent = {
         title: "How I Work",
         description: "Share how you approach collaboration, problem-solving, and the details that matter.",
       },
+      {
+        title: "Experience",
+        description: "Add roles, learning experiences, or milestones that have shaped your work.",
+      },
+      {
+        title: "What I Value",
+        description: "Describe the principles you bring to a project, from clear communication to thoughtful iteration.",
+      },
+      {
+        title: "Beyond Work",
+        description: "Share a few interests or activities that help visitors get to know you better.",
+      },
     ],
   },
   project: {
@@ -52,6 +76,18 @@ const pageContent = {
       {
         title: "Project Three",
         description: "Use this space for a recent build, collaboration, or personal experiment.",
+      },
+      {
+        title: "Project Four",
+        description: "Add a short case study with the project goal, your contribution, and the result.",
+      },
+      {
+        title: "Project Five",
+        description: "Showcase a useful tool, interface concept, or collaboration you want visitors to explore.",
+      },
+      {
+        title: "Project Six",
+        description: "Feature a small experiment and share what you learned while building it.",
       },
     ],
   },

@@ -4,10 +4,29 @@ import { House, UserRound, FolderKanban, Mail, Phone } from "lucide-react";
 import InstagramIcon from "../Icons/InstagramIcon";
 import GithubIcon from "../Icons/GithubIcon";
 
-const Sidebar = ({ activePage }) => {
+const Sidebar = ({ activePage, onNavigate }) => {
+  const handlePageClick = (event, page) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    onNavigate(page);
+  };
+
   return (
     <aside className="sidebar">
-      <a href="" className="brand-logo">
+      <a
+        href="/home"
+        className="brand-logo"
+        onClick={(event) => handlePageClick(event, "home")}
+      >
         <img src={logo} alt="SecureCDP Logo" className="logo-img" />
       </a>
 
@@ -15,23 +34,26 @@ const Sidebar = ({ activePage }) => {
         <div className="sidebar-menu">
           <p className="sidebar-menu-label font-family-heading"> Navigations</p>
           <a
-            href="#home"
+            href="/home"
             className={`sidebar-menu-link ${activePage === "home" ? "active" : ""}`}
             aria-current={activePage === "home" ? "page" : undefined}
+            onClick={(event) => handlePageClick(event, "home")}
           >
             <span className="sidebar-menu-icon"><House size={18} /></span> Home
           </a>
           <a
-            href="#about"
+            href="/about"
             className={`sidebar-menu-link ${activePage === "about" ? "active" : ""}`}
             aria-current={activePage === "about" ? "page" : undefined}
+            onClick={(event) => handlePageClick(event, "about")}
           >
             <span className="sidebar-menu-icon"><UserRound size={18} /></span> About
           </a>
           <a
-            href="#project"
+            href="/project"
             className={`sidebar-menu-link ${activePage === "project" ? "active" : ""}`}
             aria-current={activePage === "project" ? "page" : undefined}
+            onClick={(event) => handlePageClick(event, "project")}
           >
             <span className="sidebar-menu-icon"><FolderKanban size={18} /></span> Project
           </a>
