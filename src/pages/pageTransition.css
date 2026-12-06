@@ -1,0 +1,6 @@
+.page-transition-particle-layer {
+  position: fixed;
+  z-index: 20;
+  display: block;
+  pointer-events: none;
+}

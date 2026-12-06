@@ -1,0 +1,155 @@
+.galaxy-scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 48%, rgba(35, 40, 62, 0.3), transparent 58%),
+    #050609;
+}
+
+.galaxy-stars {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(1px 1px at 7% 18%, rgba(255, 255, 255, 0.84) 99%, transparent),
+    radial-gradient(1px 1px at 26% 73%, rgba(255, 255, 255, 0.62) 99%, transparent),
+    radial-gradient(1px 1px at 47% 25%, rgba(255, 255, 255, 0.64) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 72% 14%, rgba(255, 239, 220, 0.82) 99%, transparent),
+    radial-gradient(1px 1px at 89% 62%, rgba(255, 255, 255, 0.58) 99%, transparent),
+    radial-gradient(1px 1px at 61% 87%, rgba(255, 255, 255, 0.6) 99%, transparent);
+  background-size: 470px 390px, 530px 430px, 610px 490px, 730px 570px, 820px 660px, 910px 740px;
+}
+
+.galaxy-band {
+  position: absolute;
+  top: 50%;
+  left: 58%;
+  width: 155vmax;
+  height: 72vmax;
+  opacity: 0.78;
+  transform: translate3d(-50%, -50%, 0) rotate(-23deg);
+  background:
+    radial-gradient(ellipse at 51% 49%, rgba(255, 235, 208, 0.3) 0%, rgba(246, 180, 151, 0.16) 12%, transparent 36%),
+    radial-gradient(ellipse at 60% 51%, rgba(109, 119, 170, 0.16) 0%, transparent 38%),
+    radial-gradient(ellipse at 37% 54%, rgba(160, 122, 158, 0.14) 0%, transparent 40%),
+    linear-gradient(168deg, transparent 33%, rgba(108, 121, 164, 0.07) 41%, rgba(211, 190, 188, 0.16) 47%, rgba(246, 215, 187, 0.23) 50%, rgba(192, 154, 168, 0.13) 55%, rgba(93, 107, 151, 0.06) 62%, transparent 70%);
+  animation: galaxy-drift 100s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.galaxy-band::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(166deg, transparent 43%, rgba(4, 5, 9, 0.18) 47%, rgba(4, 5, 9, 0.42) 49%, rgba(4, 5, 9, 0.12) 52%, transparent 57%),
+    radial-gradient(ellipse at 48% 50%, transparent 0%, rgba(5, 6, 9, 0.05) 44%, rgba(5, 6, 9, 0.3) 100%);
+}
+
+.galaxy-core {
+  position: absolute;
+  top: 49%;
+  left: 58%;
+  width: min(44vmax, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.62;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 235, 211, 0.08) 0%,
+    rgba(232, 173, 155, 0.06) 18%,
+    rgba(114, 120, 166, 0.04) 42%,
+    transparent 72%
+  );
+}
+
+.galaxy-color-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: -8px;
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.galaxy-color-overlay--orange {
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(245, 105, 60, 0.38), transparent 58%),
+    linear-gradient(135deg, rgba(245, 105, 60, 0.12), transparent 65%);
+  animation: galaxy-tint-orange 6s ease-in-out infinite;
+}
+
+.galaxy-color-overlay--blue {
+  background:
+    radial-gradient(ellipse at 35% 64%, rgba(75, 105, 240, 0.36), transparent 60%),
+    linear-gradient(315deg, rgba(75, 105, 240, 0.12), transparent 65%);
+  animation: galaxy-tint-blue 6s ease-in-out infinite;
+}
+
+@keyframes galaxy-drift {
+  from {
+    transform: translate3d(-51%, -50.5%, 0) rotate(-23deg);
+  }
+  to {
+    transform: translate3d(-49%, -49.5%, 0) rotate(-21deg);
+  }
+}
+
+@keyframes galaxy-tint-orange {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes galaxy-tint-blue {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 700px) {
+  .galaxy-band {
+    left: 72%;
+    width: 205vmax;
+    height: 105vmax;
+    opacity: 0.62;
+  }
+
+  .galaxy-core {
+    top: 48%;
+    left: 72%;
+    width: 60vmax;
+  }
+
+  .galaxy-stars {
+    opacity: 0.34;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-band,
+  .galaxy-color-overlay--orange,
+  .galaxy-color-overlay--blue {
+    animation: none;
+  }
+
+  .galaxy-color-overlay--orange {
+    opacity: 0.35;
+  }
+
+  .galaxy-color-overlay--blue {
+    opacity: 0.2;
+  }
+}
