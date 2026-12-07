@@ -19,11 +19,9 @@ const getPaletteStyle = (colors) =>
 const ThemePicker = () => {
   const triggerRef = useRef(null);
   const selectedOptionRef = useRef(null);
-  const revealCounterRef = useRef(0);
   const [selectedThemeId, setSelectedThemeId] = useState(getStoredThemeId);
   const [previewThemeId, setPreviewThemeId] = useState(null);
   const [pickerPosition, setPickerPosition] = useState(null);
-  const [reveal, setReveal] = useState(null);
 
   const selectedTheme = getTheme(selectedThemeId);
   const previewTheme = getTheme(previewThemeId) ?? selectedTheme;
@@ -75,50 +73,13 @@ const ThemePicker = () => {
     setPickerPosition({ x, y, radius });
   };
 
-  const chooseTheme = (theme, event) => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+  const chooseTheme = (theme) => {
     setPickerPosition(null);
     setPreviewThemeId(null);
     triggerRef.current?.focus();
-
-    if (reducedMotion) {
-      localStorage.setItem("portfolio-theme", theme.id);
-      applyTheme(theme.id);
-      setSelectedThemeId(theme.id);
-      return;
-    }
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX || bounds.left + bounds.width / 2;
-    const y = event.clientY || bounds.top + bounds.height / 2;
-    const radius = Math.max(
-      Math.hypot(x, y),
-      Math.hypot(window.innerWidth - x, y),
-      Math.hypot(x, window.innerHeight - y),
-      Math.hypot(window.innerWidth - x, window.innerHeight - y),
-    );
-
-    revealCounterRef.current += 1;
-    setReveal({
-      theme,
-      x,
-      y,
-      radius,
-      key: `${theme.id}-${revealCounterRef.current}`,
-    });
-  };
-
-  const finishReveal = (event) => {
-    if (event.animationName !== "theme-circle-reveal" || !reveal) {
-      return;
-    }
-
-    localStorage.setItem("portfolio-theme", reveal.theme.id);
-    applyTheme(reveal.theme.id);
-    setSelectedThemeId(reveal.theme.id);
-    setReveal(null);
+    localStorage.setItem("portfolio-theme", theme.id);
+    applyTheme(theme.id);
+    setSelectedThemeId(theme.id);
   };
 
   const closePicker = () => {
@@ -195,7 +156,7 @@ const ThemePicker = () => {
                     }}
                     onMouseEnter={() => setPreviewThemeId(theme.id)}
                     onFocus={() => setPreviewThemeId(theme.id)}
-                    onClick={(event) => chooseTheme(theme, event)}
+                    onClick={() => chooseTheme(theme)}
                   />
                 );
               })}
@@ -204,22 +165,6 @@ const ThemePicker = () => {
           document.body,
         )}
 
-      {reveal &&
-        createPortal(
-          <div
-            key={reveal.key}
-            className="theme-circle-reveal"
-            aria-hidden="true"
-            onAnimationEnd={finishReveal}
-            style={{
-              "--reveal-x": `${reveal.x}px`,
-              "--reveal-y": `${reveal.y}px`,
-              "--reveal-radius": `${reveal.radius}px`,
-              "--reveal-color": reveal.theme.colors[2],
-            }}
-          />,
-          document.body,
-        )}
     </>
   );
 };

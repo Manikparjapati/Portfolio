@@ -21,11 +21,19 @@
     0 8px 24px var(--color-shadow-soft);
 }
 
+.topbar-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
 .topbar-search {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  flex: 1;
+  flex: 0 1 auto;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
   height: 100%;
@@ -35,6 +43,63 @@
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   box-shadow: inset 0 1px 2px var(--color-highlight);
+}
+
+.topbar-search-results {
+  position: absolute;
+  z-index: 25;
+  left: 0;
+  top:calc(100% + 1rem);
+  display: flex;
+  width: min(30rem, calc(100vw - 1.5rem));
+  max-height: min(60vh, 24rem);
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface-glass-strong);
+  box-shadow: 0 0.75rem 2rem var(--color-shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.topbar-search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  margin-top:0.5rem;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topbar-search-result:hover,
+.topbar-search-result:focus-visible {
+  outline: none;
+  background: var(--color-primary-soft);
+}
+
+.topbar-search-result strong {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.topbar-search-result span,
+.topbar-search-empty {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-tiny);
+}
+
+.topbar-search-empty {
+  margin: 0;
+  padding: 0.75rem;
 }
 
 .topbar-search input {
@@ -101,6 +166,24 @@
   border: 0;
   border-radius: 50%;
   cursor: pointer;
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.topbar-button:hover {
+  transform: translateY(-1px);
+}
+
+.topbar-button:active {
+  transform: scale(0.94);
+}
+
+.topbar-button:focus-visible,
+.topbar-profile:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
 }
 
 .topbar-theme {
@@ -179,5 +262,33 @@
 
   .profile-details {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    max-width: none;
+    height: 3.25rem;
+    gap: 0.5rem;
+    padding: 0.375rem;
+    z-index: 45;
+  }
+
+  .topbar-search {
+    gap: 0.4rem;
+    padding: 0 0.5rem;
+  }
+
+  .topbar-search kbd {
+    display: none;
+  }
+
+  .topbar-search-results {
+    width: 100%;
+    max-height: calc(100dvh - 6rem);
   }
 }

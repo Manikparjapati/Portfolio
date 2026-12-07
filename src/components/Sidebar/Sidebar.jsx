@@ -1,9 +1,17 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./sidebar.css";
 import logo from "./../../../public/Logo.svg";
 import { gsap } from "gsap";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { House, UserRound, FolderKanban, Mail, Phone } from "lucide-react";
+import {
+  House,
+  UserRound,
+  FolderKanban,
+  Mail,
+  Phone,
+  Menu,
+  X,
+} from "lucide-react";
 import InstagramIcon from "../Icons/InstagramIcon";
 import GithubIcon from "../Icons/GithubIcon";
 
@@ -11,6 +19,33 @@ gsap.registerPlugin(DrawSVGPlugin);
 
 const Sidebar = ({ activePage, onNavigate }) => {
   const logoRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const [isSocialMenuOpen, setIsSocialMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isSocialMenuOpen) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsSocialMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 640) {
+        setIsSocialMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isSocialMenuOpen]);
 
   useEffect(() => {
     const logoContainer = logoRef.current;
@@ -95,11 +130,26 @@ const Sidebar = ({ activePage, onNavigate }) => {
     }
 
     event.preventDefault();
+    setIsSocialMenuOpen(false);
     onNavigate(page);
   };
 
+  const closeSocialMenu = () => setIsSocialMenuOpen(false);
+
   return (
-    <aside className="sidebar">
+    <>
+      {isSocialMenuOpen && (
+        <button
+          className="sidebar-menu-backdrop"
+          type="button"
+          tabIndex="-1"
+          aria-label="Close social links menu"
+          onClick={closeSocialMenu}
+        />
+      )}
+      <aside
+        className={`sidebar${isSocialMenuOpen ? " has-social-menu-open" : ""}`}
+      >
       <a
         href="/home"
         className="brand-logo"
@@ -141,33 +191,50 @@ const Sidebar = ({ activePage, onNavigate }) => {
             <span className="sidebar-menu-icon"><FolderKanban size={18} /></span>
             <span className="text-size-small">Project</span>
           </a>
+          <button
+            ref={menuButtonRef}
+            className="sidebar-menu-link sidebar-menu-toggle"
+            type="button"
+            aria-label={isSocialMenuOpen ? "Close social links" : "Open social links"}
+            aria-expanded={isSocialMenuOpen}
+            aria-controls="sidebar-social-links"
+            onClick={() => setIsSocialMenuOpen((isOpen) => !isOpen)}
+          >
+            <span className="sidebar-menu-icon">
+              {isSocialMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </span>
+            <span className="text-size-small">
+              {isSocialMenuOpen ? "Close" : "Menu"}
+            </span>
+          </button>
         </div>
       </div>
-      <div className="sidebar-menu-list">
+      <div className="sidebar-menu-list" id="sidebar-social-links">
         <div className="sidebar-menu">
           <p className="sidebar-menu-label text-size-medium font-family-heading">Social Links</p>
-          <a href="https://instagram.com/yourusername" className="sidebar-menu-link">
+          <a href="https://instagram.com/yourusername" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><InstagramIcon size={24} /></span>
             <span className="text-size-small">Instagram</span>
           </a>
 
-          <a href="https://github.com/yourusername" className="sidebar-menu-link">
+          <a href="https://github.com/yourusername" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><GithubIcon size={22} /></span>
             <span className="text-size-small">GitHub</span>
           </a>
 
-          <a href="mailto:you@example.com" className="sidebar-menu-link">
+          <a href="mailto:you@example.com" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><Mail size={18} /></span>
             <span className="text-size-small">Email</span>
           </a>
 
-          <a href="tel:+911234567890" className="sidebar-menu-link">
+          <a href="tel:+911234567890" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><Phone size={18} /></span>
             <span className="text-size-small">Phone</span>
           </a>
         </div>
       </div>
     </aside>
+    </>
   );
 };
 

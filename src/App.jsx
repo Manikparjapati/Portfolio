@@ -28,6 +28,7 @@ function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromPath);
   const transitionRef = useRef(null);
   const fadeInRef = useRef(false);
+  const pendingSearchTargetRef = useRef(null);
 
   const transitionToPage = useCallback((page, updateHistory = true) => {
     if (!pageNames.includes(page) || page === currentPage) {
@@ -77,6 +78,17 @@ function App() {
   }, [currentPage]);
 
   useLayoutEffect(() => {
+    if (pendingSearchTargetRef.current) {
+      const target = document.getElementById(pendingSearchTargetRef.current);
+      pendingSearchTargetRef.current = null;
+      target?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    }
+
     if (!fadeInRef.current) {
       return;
     }
@@ -126,6 +138,24 @@ function App() {
     [transitionToPage],
   );
 
+  const navigateToSearchResult = useCallback(
+    (page, targetId) => {
+      if (page === currentPage) {
+        document.getElementById(targetId)?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+        return;
+      }
+
+      pendingSearchTargetRef.current = targetId;
+      transitionToPage(page);
+    },
+    [currentPage, transitionToPage],
+  );
+
   const pageComponents = {
     home: <Home onNavigate={navigateToPage} />,
     about: <About />,
@@ -140,7 +170,10 @@ function App() {
         <div className="page-content">
           <ScrollArea key={currentPage}>
             <div className="top-scroll-hide"></div>
-            <Topbar />
+            <Topbar
+              currentPage={currentPage}
+              onNavigate={navigateToSearchResult}
+            />
             <div className="page-transition-content">
               {pageComponents[currentPage]}
             </div>

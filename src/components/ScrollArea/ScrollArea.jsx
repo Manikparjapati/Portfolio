@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
 import "./scrollArea.css";
 
 const ScrollArea = ({ children }) => {
@@ -7,8 +6,6 @@ const ScrollArea = ({ children }) => {
   const trackRef = useRef(null);
   const hideTimerRef = useRef(null);
   const dragRef = useRef(null);
-  const scrollTweenRef = useRef(null);
-  const scrollTargetRef = useRef(null);
   const [scrollbar, setScrollbar] = useState({
     hasOverflow: false,
     isVisible: false,
@@ -65,9 +62,6 @@ const ScrollArea = ({ children }) => {
       return;
     }
 
-    scrollTweenRef.current?.kill();
-    scrollTweenRef.current = null;
-    scrollTargetRef.current = null;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     dragRef.current = {
@@ -116,78 +110,14 @@ const ScrollArea = ({ children }) => {
     }
 
     const resizeObserver = new ResizeObserver(() => updateScrollbar());
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const handleWheel = (event) => {
-      if (reducedMotion || event.ctrlKey || event.metaKey || event.deltaY === 0) {
-        return;
-      }
-
-      const maxScroll = content.scrollHeight - content.clientHeight;
-
-      if (maxScroll <= 0) {
-        return;
-      }
-
-      const delta =
-        event.deltaMode === 1
-          ? event.deltaY * 16
-          : event.deltaMode === 2
-            ? event.deltaY * content.clientHeight
-            : event.deltaY;
-      const currentTarget = scrollTargetRef.current ?? content.scrollTop;
-      const target = Math.min(maxScroll, Math.max(0, currentTarget + delta));
-
-      if (target === currentTarget) {
-        if (scrollTweenRef.current) {
-          event.preventDefault();
-        }
-        return;
-      }
-
-      event.preventDefault();
-      scrollTargetRef.current = target;
-      scrollTweenRef.current?.kill();
-      scrollTweenRef.current = gsap.to(content, {
-        scrollTop: target,
-        duration: 0.65,
-        ease: "power2.out",
-        onComplete: () => {
-          if (scrollTargetRef.current === target) {
-            scrollTargetRef.current = null;
-            scrollTweenRef.current = null;
-          }
-        },
-      });
-    };
-    const handleKeyDown = (event) => {
-      if (
-        ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(
-          event.key,
-        )
-      ) {
-        scrollTweenRef.current?.kill();
-        scrollTweenRef.current = null;
-        scrollTargetRef.current = null;
-      }
-    };
-
     resizeObserver.observe(content);
     if (content.firstElementChild) {
       resizeObserver.observe(content.firstElementChild);
     }
-    content.addEventListener("wheel", handleWheel, { passive: false });
-    content.addEventListener("keydown", handleKeyDown);
     updateScrollbar();
 
     return () => {
       resizeObserver.disconnect();
-      content.removeEventListener("wheel", handleWheel);
-      content.removeEventListener("keydown", handleKeyDown);
-      scrollTweenRef.current?.kill();
-      scrollTweenRef.current = null;
-      scrollTargetRef.current = null;
       window.clearTimeout(hideTimerRef.current);
     };
   }, [updateScrollbar]);

@@ -8,6 +8,12 @@
   padding-top: 10rem;
   padding-bottom: 10rem;
   color: var(--color-offwhite);
+  /* padding-right: clamp(1.25rem, 3vw, 3rem); */
+  /* padding-left: clamp(1.25rem, 3vw, 3rem); */
+}
+
+.page-view [id] {
+  scroll-margin-top: 6rem;
 }
 
 .page-heading {
@@ -153,9 +159,20 @@
   border: 1px solid transparent;
   border-radius: 0.75rem;
   transition:
-    transform 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+    transform 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+  cursor: pointer;
+}
+
+.hero-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.hero-button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
 }
 
 .hero-button:hover {
@@ -656,7 +673,7 @@
   overflow: hidden;
   border-radius: 1rem;
   cursor: default;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .gravity-card:active {
@@ -677,6 +694,7 @@
   border-radius: 1rem;
   box-shadow: 0 0.5rem 1.25rem var(--color-shadow-soft);
   cursor: grab;
+  touch-action: none;
   user-select: none;
   -webkit-user-drag: none;
   will-change: transform;
@@ -803,7 +821,17 @@
 @media (max-width: 640px) {
   .page-view {
     gap: 1.5rem;
-    padding: 1rem;
+    padding: 6rem 0.25rem 7rem;
+  }
+
+  .page-view h1,
+  .home-hero-title {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .page-view h2 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 
   .home-about-art {
@@ -812,9 +840,9 @@
 
   .home-hero {
     justify-content: flex-start;
-    min-height: calc(100vh - 6rem);
-    padding-top: 7rem;
-    padding-bottom: 4rem;
+    min-height: calc(100svh - 2rem);
+    padding-top: 5rem;
+    padding-bottom: 2rem;
   }
 
   .home-about-heading {
@@ -839,6 +867,38 @@
 
   .home-hero-actions {
     flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  @media (max-width: 400px) {
+    .page-wrapper {
+      padding-right: 0.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .page-view {
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .home-about-index {
+      display: none;
+    }
+
+    .about-art-chip {
+      padding: 0.5rem 0.65rem;
+      font-size: 0.65rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-button,
+    .topbar-button,
+    .sidebar-menu-link,
+    .theme-picker-option {
+      transition: none;
+    }
   }
 
   .hero-button {

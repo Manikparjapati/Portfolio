@@ -106,6 +106,8 @@ const SkillsSection = () => {
     engine.gravity.y = 1.1;
 
     const runner = Matter.Runner.create();
+    let runnerActive = false;
+    let visibilityObserver;
     const bodies = technologies.map((_, index) => {
       const columns = Math.max(1, Math.floor(card.clientWidth / (iconSize + 8)));
       const column = index % columns;
@@ -239,16 +241,35 @@ const SkillsSection = () => {
     Matter.Composite.add(engine.world, bodies);
     Matter.Events.on(engine, "afterUpdate", updateIcons);
     setBounds();
-    Matter.Runner.run(runner, engine);
+
+    if ("IntersectionObserver" in window) {
+      visibilityObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !runnerActive) {
+          Matter.Runner.run(runner, engine);
+          runnerActive = true;
+        } else if (!entry.isIntersecting && runnerActive) {
+          Matter.Runner.stop(runner);
+          runnerActive = false;
+        }
+      });
+      visibilityObserver.observe(card);
+    } else {
+      Matter.Runner.run(runner, engine);
+      runnerActive = true;
+    }
 
     const resizeObserver = new ResizeObserver(setBounds);
     resizeObserver.observe(card);
 
     return () => {
+      visibilityObserver?.disconnect();
       resizeObserver.disconnect();
-      Matter.Runner.stop(runner);
+      if (runnerActive) {
+        Matter.Runner.stop(runner);
+      }
       Matter.Events.off(engine, "afterUpdate", updateIcons);
       Matter.Engine.clear(engine);
+      window.clearTimeout(suppressClickTimerRef.current);
       physicsRef.current = {
         bodies: [],
         width: 0,

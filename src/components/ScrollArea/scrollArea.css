@@ -10,6 +10,8 @@
   width: 100%;
   height: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -50,4 +52,14 @@
 
 .custom-scrollbar-thumb:active {
   cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  .scroll-area {
+    padding-right: 0;
+  }
+
+  .custom-scrollbar {
+    display: none;
+  }
 }
