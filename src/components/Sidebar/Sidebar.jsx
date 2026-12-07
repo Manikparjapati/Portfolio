@@ -1,10 +1,88 @@
+import { useEffect, useRef } from "react";
 import "./sidebar.css";
 import logo from "./../../../public/Logo.svg";
+import { gsap } from "gsap";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { House, UserRound, FolderKanban, Mail, Phone } from "lucide-react";
 import InstagramIcon from "../Icons/InstagramIcon";
 import GithubIcon from "../Icons/GithubIcon";
 
+gsap.registerPlugin(DrawSVGPlugin);
+
 const Sidebar = ({ activePage, onNavigate }) => {
+  const logoRef = useRef(null);
+
+  useEffect(() => {
+    const logoContainer = logoRef.current;
+    let animation;
+    let cancelled = false;
+
+    const loadLogo = async () => {
+      const response = await fetch(logo);
+      if (!response.ok) {
+        throw new Error(`Failed to load sidebar logo: ${response.status}`);
+      }
+
+      const markup = await response.text();
+      const parsedLogo = new DOMParser().parseFromString(
+        markup,
+        "image/svg+xml",
+      );
+      const svg = parsedLogo.documentElement;
+      const path = svg.querySelector("path");
+
+      if (parsedLogo.querySelector("parsererror") || !path) {
+        throw new Error("The sidebar logo SVG is invalid or has no drawable path.");
+      }
+
+      if (cancelled || !logoContainer) {
+        return;
+      }
+
+      const inlineLogo = document.importNode(svg, true);
+      inlineLogo.classList.add("logo-img");
+      inlineLogo.setAttribute("aria-hidden", "true");
+      logoContainer.replaceChildren(inlineLogo);
+
+      const inlinePath = inlineLogo.querySelector("path");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      animation = gsap
+        .timeline({ repeat: -1, repeatDelay: 1.3 })
+        .set(inlinePath, {
+          drawSVG: "0%",
+          fillOpacity: 0,
+          stroke: "#F5693C",
+          strokeOpacity: 1,
+          strokeWidth: 12,
+        })
+        .to(inlinePath, {
+          drawSVG: "100%",
+          duration: 2.4,
+          ease: "none",
+        })
+        .to(inlinePath, {
+          fillOpacity: 1,
+          strokeOpacity: 0,
+          duration: 0.4,
+          ease: "power1.out",
+        });
+    };
+
+    loadLogo().catch((error) => {
+      if (!cancelled) {
+        console.error(error);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      animation?.kill();
+    };
+  }, []);
+
   const handlePageClick = (event, page) => {
     if (
       event.button !== 0 ||
@@ -25,21 +103,25 @@ const Sidebar = ({ activePage, onNavigate }) => {
       <a
         href="/home"
         className="brand-logo"
+        aria-label="SecureCDP Logo"
         onClick={(event) => handlePageClick(event, "home")}
       >
-        <img src={logo} alt="SecureCDP Logo" className="logo-img" />
+        <span className="logo-container" ref={logoRef}>
+          <img src={logo} alt="" className="logo-img" />
+        </span>
       </a>
 
       <div className="sidebar-menu-list">
         <div className="sidebar-menu">
-          <p className="sidebar-menu-label font-family-heading"> Navigations</p>
+          <p className="sidebar-menu-label text-size-medium font-family-heading">Navigations</p>
           <a
             href="/home"
             className={`sidebar-menu-link ${activePage === "home" ? "active" : ""}`}
             aria-current={activePage === "home" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "home")}
           >
-            <span className="sidebar-menu-icon"><House size={18} /></span> Home
+            <span className="sidebar-menu-icon"><House size={18} /></span>
+            <span className="text-size-small">Home</span>
           </a>
           <a
             href="/about"
@@ -47,7 +129,8 @@ const Sidebar = ({ activePage, onNavigate }) => {
             aria-current={activePage === "about" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "about")}
           >
-            <span className="sidebar-menu-icon"><UserRound size={18} /></span> About
+            <span className="sidebar-menu-icon"><UserRound size={18} /></span>
+            <span className="text-size-small">About</span>
           </a>
           <a
             href="/project"
@@ -55,27 +138,32 @@ const Sidebar = ({ activePage, onNavigate }) => {
             aria-current={activePage === "project" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "project")}
           >
-            <span className="sidebar-menu-icon"><FolderKanban size={18} /></span> Project
+            <span className="sidebar-menu-icon"><FolderKanban size={18} /></span>
+            <span className="text-size-small">Project</span>
           </a>
         </div>
       </div>
       <div className="sidebar-menu-list">
         <div className="sidebar-menu">
-          <p className="sidebar-menu-label font-family-heading"> Social Links</p>
+          <p className="sidebar-menu-label text-size-medium font-family-heading">Social Links</p>
           <a href="https://instagram.com/yourusername" className="sidebar-menu-link">
-            <span className="sidebar-menu-icon"><InstagramIcon size={24} /></span> Instagram
+            <span className="sidebar-menu-icon"><InstagramIcon size={24} /></span>
+            <span className="text-size-small">Instagram</span>
           </a>
 
           <a href="https://github.com/yourusername" className="sidebar-menu-link">
-            <span className="sidebar-menu-icon"><GithubIcon size={22} /></span> GitHub
+            <span className="sidebar-menu-icon"><GithubIcon size={22} /></span>
+            <span className="text-size-small">GitHub</span>
           </a>
 
           <a href="mailto:you@example.com" className="sidebar-menu-link">
-            <span className="sidebar-menu-icon"><Mail size={18} /></span> Email
+            <span className="sidebar-menu-icon"><Mail size={18} /></span>
+            <span className="text-size-small">Email</span>
           </a>
 
           <a href="tel:+911234567890" className="sidebar-menu-link">
-            <span className="sidebar-menu-icon"><Phone size={18} /></span> Phone
+            <span className="sidebar-menu-icon"><Phone size={18} /></span>
+            <span className="text-size-small">Phone</span>
           </a>
         </div>
       </div>

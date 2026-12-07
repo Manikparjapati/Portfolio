@@ -1,10 +1,13 @@
-const particleSize = 4;
-const particleGap = 16;
+const particleGap = 14;
 
 const getParticleColor = (sample, row, column) => {
-  const accent = sample?.closest(".page-eyebrow, .page-section-number");
-  const heading = sample?.closest("h1, h2");
-  const paragraph = sample?.closest(".page-intro, .page-section-card p");
+  const accent = sample?.closest(
+    ".page-eyebrow, .page-section-number, .home-about-label, .home-about-year, .freelance-label",
+  );
+  const heading = sample?.closest("h1, h2, h3");
+  const paragraph = sample?.closest(
+    ".page-intro, .page-section-card p, .home-hero-description, .home-hero-tagline, .home-about-story p, .home-about-detail p, .freelance-service p, .freelance-approach p",
+  );
   const card = sample?.closest(".page-section-card");
 
   if (accent) {
@@ -62,15 +65,18 @@ export const drawPageParticles = (canvas, particles, progress, phase) => {
       color = localProgress < 0.5 ? particle.fromColor : particle.toColor;
     }
 
-    const size = particleSize * scale;
+    const size = particle.size * scale;
     context.globalAlpha = opacity;
     context.fillStyle = color;
-    context.fillRect(
-      x + (particleSize - size) / 2,
-      y + (particleSize - size) / 2,
-      size,
-      size,
+    context.beginPath();
+    context.arc(
+      x + particle.size / 2,
+      y + particle.size / 2,
+      size / 2,
+      0,
+      Math.PI * 2,
     );
+    context.fill();
   });
 
   context.globalAlpha = 1;
@@ -111,18 +117,27 @@ export const createPageParticles = (pageElement) => {
 
   for (let y = 0, row = 0; y < height; y += particleGap, row += 1) {
     for (let x = 0, column = 0; x < width; x += particleGap, column += 1) {
+      const size = 1.5 + Math.random() * 1.5;
+      const offsetX = (Math.random() - 0.5) * 2;
+      const offsetY = (Math.random() - 0.5) * 2;
       const sample = document.elementFromPoint(
-        left + x + particleSize / 2,
-        top + y + particleSize / 2,
+        left + x + size / 2,
+        top + y + size / 2,
       );
+      const centerX = x + size / 2 - width / 2;
+      const centerY = y + size / 2 - height / 2;
+      const angle =
+        Math.atan2(centerY, centerX) + (Math.random() - 0.5) * 0.7;
+      const travel = 24 + Math.random() * 58;
 
       particles.push({
-        x,
-        y,
+        x: x + offsetX,
+        y: y + offsetY,
+        size,
         color: getParticleColor(sample, row, column),
         delay: Math.random() * 0.22,
-        scatterX: (Math.random() - 0.5) * 56,
-        scatterY: (Math.random() - 0.5) * 44,
+        scatterX: Math.cos(angle) * travel,
+        scatterY: Math.sin(angle) * travel,
       });
     }
   }

@@ -10,12 +10,15 @@ import GalaxyBackground from "./components/GalaxyBackground";
 import Sidebar from "./components/Sidebar/Sidebar";
 import Topbar from "./components/Topbar/Topbar";
 import ScrollArea from "./components/ScrollArea/ScrollArea";
-import Pages from "./pages/Pages";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Project from "./pages/Project";
 import {
   createPageParticles,
   drawPageParticles,
 } from "./pages/pageParticles";
 import "./index.css";
+import "./pages/pages.css";
 import "./pages/pageTransition.css";
 
 const pageNames = ["home", "about", "project"];
@@ -40,7 +43,7 @@ function App() {
       arrivalRef.current.timeline?.kill();
       arrivalRef.current.layer.remove();
       arrivalRef.current = null;
-      const currentPageElement = document.querySelector(".page-view");
+      const currentPageElement = document.querySelector(".main-wrapper");
       if (currentPageElement) {
         gsap.set(currentPageElement, {
           clearProps: "transform,opacity,visibility",
@@ -51,7 +54,7 @@ function App() {
     transitionRef.current.timeline?.kill();
     transitionRef.current.layer?.remove();
 
-    const pageElement = document.querySelector(".page-view");
+    const pageElement = document.querySelector(".main-wrapper");
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -101,8 +104,8 @@ function App() {
     });
     timeline.to(pageElement, {
       autoAlpha: 0,
-      scale: 0.995,
-      duration: 0.62,
+      scale: 0.985,
+      duration: 0.95,
       ease: "power1.inOut",
     });
 
@@ -111,8 +114,8 @@ function App() {
       scatterProgress,
       {
         value: 1,
-        duration: 0.78,
-        ease: "power1.inOut",
+        duration: 0.98,
+        ease: "power2.inOut",
         onUpdate: () =>
           drawPageParticles(
             particles.layer,
@@ -129,7 +132,7 @@ function App() {
 
   useLayoutEffect(() => {
     const arrival = arrivalRef.current;
-    const pageElement = document.querySelector(".page-view");
+    const pageElement = document.querySelector(".main-wrapper");
 
     if (!arrival || !pageElement) {
       return;
@@ -167,9 +170,9 @@ function App() {
     arrival.particles.forEach((particle, index) => {
       particle.fromX = particle.scatterX;
       particle.fromY = particle.scatterY;
-      particle.fromScale = 0.7;
+      particle.fromScale = 0.35;
       particle.toScale = 1;
-      particle.fromOpacity = 0.8;
+      particle.fromOpacity = 0.45;
       particle.toOpacity = 1;
       particle.fromColor = particle.color;
       particle.toColor = destinations[index].color;
@@ -235,6 +238,12 @@ function App() {
     [transitionToPage],
   );
 
+  const pageComponents = {
+    home: <Home onNavigate={navigateToPage} />,
+    about: <About />,
+    project: <Project />,
+  };
+
   return (
     <div className="app-container">
       <GalaxyBackground />
@@ -244,7 +253,7 @@ function App() {
           <ScrollArea key={currentPage}>
             <div className="top-scroll-hide"></div>
             <Topbar />
-            <Pages page={currentPage} />
+            {pageComponents[currentPage]}
           </ScrollArea>
         </div>
       </div>

@@ -399,3 +399,7 @@ h6,
     rgba(17, 19, 21, 0) 100%
   );
 }
+
+.font-family-heading {
+  font-family: "New Kansas", sans-serif;
+}

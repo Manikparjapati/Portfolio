@@ -1,5 +1,5 @@
 
-import { Bell, ChevronDown, Search, Sun } from "lucide-react";
+import { Search, Sun } from "lucide-react";
 import "./topbar.css";
 
 const Topbar = () => {
@@ -15,13 +15,13 @@ const Topbar = () => {
     <header className="topbar">
       <label className="topbar-search">
         <Search size={16} aria-hidden="true" />
-        <input type="search" placeholder="Search anything..." />
-        <kbd>⌘K</kbd>
+        <input className="text-size-small" type="search" placeholder="Search anything..." />
+        <kbd className="text-size-tiny">⌘K</kbd>
       </label>
 
       <div className="topbar-date">
-        <strong>{weekday}</strong>
-        <span>{date}</span>
+        <strong className="text-size-small text-weight-semibold">{weekday}</strong>
+        <span className="text-size-tiny">{date}</span>
       </div>
 
       <span className="topbar-divider" aria-hidden="true" />
@@ -40,8 +40,8 @@ const Topbar = () => {
         </button> */}
       </div>
 
-      <button className="topbar-profile" type="button" aria-label="Amelia Hart, Sales Director">
-        <span className="profile-avatar">MP</span>
+      <button className="topbar-profile font-family-heading" type="button" aria-label="Amelia Hart, Sales Director">
+        <span className="profile-avatar text-size-small text-weight-semibold">MP</span>
       </button>
     </header>
   );
