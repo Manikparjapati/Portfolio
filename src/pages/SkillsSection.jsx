@@ -1,91 +1,106 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 
 const technologies = [
   {
     name: "HTML5",
-    logo: "/tech-icons/html5.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/html5.svg`,
     url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
   },
   {
     name: "CSS3",
-    logo: "/tech-icons/css3.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/css3.svg`,
     url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
   },
   {
     name: "SCSS",
-    logo: "/tech-icons/scss.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/scss.svg`,
     url: "https://sass-lang.com/",
   },
   {
     name: "JavaScript",
-    logo: "/tech-icons/javascript.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/javascript.svg`,
     url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   },
   {
     name: "React",
-    logo: "/tech-icons/react.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/react.svg`,
     url: "https://react.dev/",
   },
   {
     name: "Node.js",
-    logo: "/tech-icons/nodejs.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/nodejs.svg`,
     url: "https://nodejs.org/",
   },
   {
     name: "GSAP",
-    logo: "/tech-icons/gsap.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/gsap.svg`,
     url: "https://gsap.com/",
   },
   {
     name: "Barba.js",
-    logo: "/tech-icons/barba.png",
+    logo: `${import.meta.env.BASE_URL}tech-icons/barba.png`,
     url: "https://barba.js.org/",
   },
   {
     name: "Lenis",
-    logo: "/tech-icons/lenis.png",
+    logo: `${import.meta.env.BASE_URL}tech-icons/lenis.png`,
     url: "https://lenis.darkroom.engineering/",
   },
   {
     name: "Swiper",
-    logo: "/tech-icons/swiper.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/swiper.svg`,
     url: "https://swiperjs.com/",
   },
   {
     name: "Splide",
-    logo: "/tech-icons/splide.png",
+    logo: `${import.meta.env.BASE_URL}tech-icons/splide.png`,
     url: "https://splidejs.com/",
   },
   {
     name: "Figma",
-    logo: "/tech-icons/figma.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/figma.svg`,
     url: "https://www.figma.com/",
   },
   {
     name: "Finsweet",
-    logo: "/tech-icons/finsweet.png",
+    logo: `${import.meta.env.BASE_URL}tech-icons/finsweet.png`,
     url: "https://finsweet.com/",
   },
   {
     name: "Webflow",
-    logo: "/tech-icons/webflow.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/webflow.svg`,
     url: "https://webflow.com/",
   },
   {
     name: "WordPress",
-    logo: "/tech-icons/wordpress.svg",
+    logo: `${import.meta.env.BASE_URL}tech-icons/wordpress.svg`,
     url: "https://wordpress.org/",
   },
 ];
 
-const iconSize = 60;
-const wallSize = 160;
+// Responsive icon size based on screen width
+const getIconSize = () => {
+  if (typeof window === "undefined") return 60;
+  if (window.innerWidth < 480) return 44;
+  if (window.innerWidth < 768) return 52;
+  return 60;
+};
+
+const getWallSize = () => {
+  if (typeof window === "undefined") return 160;
+  if (window.innerWidth < 480) return 120;
+  if (window.innerWidth < 768) return 140;
+  return 160;
+};
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const SkillsSection = () => {
   const cardRef = useRef(null);
   const iconRefs = useRef([]);
+  const [iconSize, setIconSize] = useState(getIconSize());
+  const [wallSize, setWallSize] = useState(getWallSize());
   const physicsRef = useRef({
     bodies: [],
     width: 0,
@@ -95,6 +110,16 @@ const SkillsSection = () => {
   });
   const draggedRef = useRef(false);
   const suppressClickTimerRef = useRef(null);
+
+  // Update responsive sizes on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      setIconSize(getIconSize());
+      setWallSize(getWallSize());
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -106,8 +131,6 @@ const SkillsSection = () => {
     engine.gravity.y = 1.1;
 
     const runner = Matter.Runner.create();
-    let runnerActive = false;
-    let visibilityObserver;
     const bodies = technologies.map((_, index) => {
       const columns = Math.max(1, Math.floor(card.clientWidth / (iconSize + 8)));
       const column = index % columns;
@@ -125,40 +148,38 @@ const SkillsSection = () => {
     });
 
     let bounds = [];
-    let width = 0;
-    let height = 0;
     const setBounds = () => {
-      width = card.clientWidth;
-      height = card.clientHeight;
-      physicsRef.current.width = width;
-      physicsRef.current.height = height;
+      const w = card.clientWidth;
+      const h = card.clientHeight;
+      physicsRef.current.width = w;
+      physicsRef.current.height = h;
       bounds.forEach((bound) => Matter.Composite.remove(engine.world, bound));
       bounds = [
         Matter.Bodies.rectangle(
-          width / 2,
-          height + wallSize / 2,
-          width + wallSize * 2,
+          w / 2,
+          h + wallSize / 2,
+          w + wallSize * 2,
           wallSize,
           { isStatic: true },
         ),
         Matter.Bodies.rectangle(
           -wallSize / 2,
-          height / 2,
+          h / 2,
           wallSize,
-          height + wallSize * 2,
+          h + wallSize * 2,
           { isStatic: true },
         ),
         Matter.Bodies.rectangle(
-          width + wallSize / 2,
-          height / 2,
+          w + wallSize / 2,
+          h / 2,
           wallSize,
-          height + wallSize * 2,
+          h + wallSize * 2,
           { isStatic: true },
         ),
         Matter.Bodies.rectangle(
-          width / 2,
+          w / 2,
           -wallSize / 2,
-          width + wallSize * 2,
+          w + wallSize * 2,
           wallSize,
           { isStatic: true },
         ),
@@ -167,8 +188,8 @@ const SkillsSection = () => {
 
       bodies.forEach((body) => {
         const inset = iconSize / 2 + 4;
-        const x = Math.min(width - inset, Math.max(inset, body.position.x));
-        const y = Math.min(height - inset, Math.max(inset, body.position.y));
+        const x = Math.min(w - inset, Math.max(inset, body.position.x));
+        const y = Math.min(h - inset, Math.max(inset, body.position.y));
         Matter.Body.setPosition(body, { x, y });
       });
     };
@@ -178,6 +199,8 @@ const SkillsSection = () => {
     const updateIcons = () => {
       const drag = physicsRef.current.drag;
       const cursor = physicsRef.current.cursor;
+      const w = physicsRef.current.width;
+      const h = physicsRef.current.height;
       if (drag) {
         const body = bodies[drag.index];
         const position = {
@@ -218,11 +241,11 @@ const SkillsSection = () => {
             2 +
           2;
         const x = Math.min(
-          width - halfExtent,
+          w - halfExtent,
           Math.max(halfExtent, body.position.x),
         );
         const y = Math.min(
-          height - halfExtent,
+          h - halfExtent,
           Math.max(halfExtent, body.position.y),
         );
         if (x !== body.position.x || y !== body.position.y) {
@@ -241,35 +264,16 @@ const SkillsSection = () => {
     Matter.Composite.add(engine.world, bodies);
     Matter.Events.on(engine, "afterUpdate", updateIcons);
     setBounds();
-
-    if ("IntersectionObserver" in window) {
-      visibilityObserver = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting && !runnerActive) {
-          Matter.Runner.run(runner, engine);
-          runnerActive = true;
-        } else if (!entry.isIntersecting && runnerActive) {
-          Matter.Runner.stop(runner);
-          runnerActive = false;
-        }
-      });
-      visibilityObserver.observe(card);
-    } else {
-      Matter.Runner.run(runner, engine);
-      runnerActive = true;
-    }
+    Matter.Runner.run(runner, engine);
 
     const resizeObserver = new ResizeObserver(setBounds);
     resizeObserver.observe(card);
 
     return () => {
-      visibilityObserver?.disconnect();
       resizeObserver.disconnect();
-      if (runnerActive) {
-        Matter.Runner.stop(runner);
-      }
+      Matter.Runner.stop(runner);
       Matter.Events.off(engine, "afterUpdate", updateIcons);
       Matter.Engine.clear(engine);
-      window.clearTimeout(suppressClickTimerRef.current);
       physicsRef.current = {
         bodies: [],
         width: 0,
@@ -278,7 +282,7 @@ const SkillsSection = () => {
         cursor: { active: false, x: 0, y: 0 },
       };
     };
-  }, []);
+  }, [iconSize, wallSize]);
 
   const getPointerPosition = (event) => {
     const card = cardRef.current;

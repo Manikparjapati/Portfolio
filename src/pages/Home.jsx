@@ -58,7 +58,7 @@ const Home = ({ onNavigate }) => {
         </div>
 
         <div className="home-hero-graphic" aria-hidden="true">
-          <img src="/Hero%20graphic.png" alt="" />
+          <img src={`${import.meta.env.BASE_URL}Hero%20graphic.png`} alt="" />
         </div>
       </section>
 
