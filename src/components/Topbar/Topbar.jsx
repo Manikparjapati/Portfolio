@@ -1,5 +1,6 @@
 
-import { Search, Sun } from "lucide-react";
+import { Search } from "lucide-react";
+import ThemePicker from "../ThemePicker/ThemePicker";
 import "./topbar.css";
 
 const Topbar = () => {
@@ -27,9 +28,7 @@ const Topbar = () => {
       <span className="topbar-divider" aria-hidden="true" />
 
       <div className="topbar-actions">
-        <button className="topbar-button topbar-theme" type="button" aria-label="Theme">
-          <Sun size={18} />
-        </button>
+        <ThemePicker />
         {/* <button
           className="topbar-button topbar-notifications"
           type="button"

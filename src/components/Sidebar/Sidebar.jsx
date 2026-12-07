@@ -42,6 +42,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
       const inlineLogo = document.importNode(svg, true);
       inlineLogo.classList.add("logo-img");
       inlineLogo.setAttribute("aria-hidden", "true");
+      inlineLogo.style.color = "var(--color-primary)";
       logoContainer.replaceChildren(inlineLogo);
 
       const inlinePath = inlineLogo.querySelector("path");
@@ -54,7 +55,6 @@ const Sidebar = ({ activePage, onNavigate }) => {
         .set(inlinePath, {
           drawSVG: "0%",
           fillOpacity: 0,
-          stroke: "#F5693C",
           strokeOpacity: 1,
           strokeWidth: 12,
         })

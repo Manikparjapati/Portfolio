@@ -33,12 +33,12 @@ a:hover {
 
 .btn-primary {
   background-color: var(--color-orange);
-  color: white;
+  color: var(--color-on-primary);
   border: none;
 }
 
 .btn-primary:hover {
-  background-color: #e55a2f;
+  background-color: var(--color-orange-hover);
 }
 
 /* Flex utilities */

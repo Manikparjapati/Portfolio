@@ -38,14 +38,14 @@
 .custom-scrollbar-thumb {
   width: 100%;
   min-height: 1.75rem;
-  background: rgba(240, 235, 230, 0.42);
+  background: var(--color-border-strong);
   border-radius: 999px;
   cursor: grab;
   touch-action: none;
 }
 
 .custom-scrollbar-thumb:hover {
-  background: rgba(240, 235, 230, 0.68);
+  background: var(--color-border-bright);
 }
 
 .custom-scrollbar-thumb:active {

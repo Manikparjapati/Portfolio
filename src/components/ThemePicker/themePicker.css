@@ -1,0 +1,154 @@
+.theme-picker-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.theme-picker-orbit {
+  position: fixed;
+  z-index: 1001;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.theme-picker-center {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 8rem;
+  min-height: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+  color: var(--color-text);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.theme-picker-center strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-primary);
+  font-size: var(--font-size-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-picker-center span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-tiny);
+}
+
+.theme-picker-option {
+  position: absolute;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--color-surface-raised);
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--swatch-900) 0deg 60deg,
+    var(--swatch-700) 60deg 120deg,
+    var(--swatch-500) 120deg 180deg,
+    var(--swatch-300) 180deg 240deg,
+    var(--swatch-100) 240deg 300deg,
+    var(--swatch-50) 300deg 360deg
+  );
+  box-shadow:
+    0 0.35rem 1rem var(--color-shadow),
+    0 0 0 1px var(--color-border);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition:
+    box-shadow 180ms ease,
+    scale 180ms ease;
+  animation: theme-option-in 240ms both;
+  animation-delay: calc(var(--option-index) * 20ms);
+}
+
+.theme-picker-option::after {
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--swatch-50) 65%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.theme-picker-option:hover,
+.theme-picker-option:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+  scale: 1.16;
+}
+
+.theme-picker-option.is-selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.theme-circle-reveal {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  background-color: var(--reveal-color);
+  pointer-events: none;
+  clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  animation: theme-circle-reveal 850ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+@keyframes theme-option-in {
+  from {
+    opacity: 0;
+    scale: 0.45;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes theme-circle-reveal {
+  to {
+    clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+@media (max-width: 480px) {
+  .theme-picker-center {
+    width: 7rem;
+    min-height: 4rem;
+  }
+
+  .theme-picker-option {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-picker-option {
+    animation: none;
+    transition: none;
+  }
+
+  .theme-circle-reveal {
+    animation-duration: 1ms;
+  }
+}

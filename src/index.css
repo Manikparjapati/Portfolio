@@ -141,17 +141,91 @@ a{
 }
 
 :root {
-  /* Text Colors */
- --color-black: black;
-  --color-orange: #f5693c;
+  --theme-900: #050609;
+  --theme-700: #17191a;
+  --theme-500: #f5693c;
+  --theme-300: #ffb28f;
+  --theme-100: #e6fab9;
+  --theme-50: #f0ebe6;
+
+  --color-neutral-background: #050609;
+  --color-neutral-surface: #191b1d;
+  --color-neutral-raised: #242729;
+  --color-neutral-inset: #1c1e20;
+  --color-ink: #1a1b1c;
+  --color-white: #ffffff;
+  --color-black: color-mix(
+    in srgb,
+    var(--color-neutral-background) 72%,
+    var(--theme-900) 28%
+  );
+  --color-surface: color-mix(
+    in srgb,
+    var(--color-neutral-surface) 72%,
+    var(--theme-900) 28%
+  );
+  --color-surface-raised: color-mix(
+    in srgb,
+    var(--color-neutral-raised) 72%,
+    var(--theme-900) 28%
+  );
+  --color-surface-muted: color-mix(
+    in srgb,
+    var(--color-neutral-inset) 72%,
+    var(--theme-900) 28%
+  );
+  --color-primary: var(--theme-500);
+  --color-primary-hover: var(--theme-300);
+  --color-secondary: var(--theme-700);
+  --color-accent: var(--theme-100);
+  --color-text: var(--theme-50);
+  --color-text-muted: color-mix(
+    in srgb,
+    var(--color-text) 78%,
+    var(--color-black)
+  );
+  --color-text-subtle: color-mix(
+    in srgb,
+    var(--color-text) 52%,
+    var(--color-black)
+  );
+  --color-text-faint: color-mix(
+    in srgb,
+    var(--color-text) 35%,
+    var(--color-black)
+  );
+  --color-on-primary: var(--color-ink);
+  --color-border: color-mix(in srgb, var(--color-text) 24%, transparent);
+  --color-border-subtle: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-text) 48%, transparent);
+  --color-border-bright: color-mix(in srgb, var(--color-text) 75%, transparent);
+  --color-highlight: color-mix(in srgb, var(--color-text) 5%, transparent);
+  --color-highlight-strong: color-mix(in srgb, var(--color-text) 10%, transparent);
+  --color-surface-glass: color-mix(in srgb, var(--color-surface-raised) 72%, transparent);
+  --color-surface-glass-strong: color-mix(in srgb, var(--color-surface-raised) 92%, transparent);
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-primary-glow: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --color-accent-glow: color-mix(in srgb, var(--color-accent) 48%, transparent);
+  --color-shadow-soft: color-mix(in srgb, var(--color-black) 24%, transparent);
+  --color-shadow: color-mix(in srgb, var(--color-black) 40%, transparent);
+  --color-shadow-strong: color-mix(in srgb, var(--color-black) 55%, transparent);
+  --color-sidebar-background: color-mix(in srgb, var(--color-surface) 58%, transparent);
+  --color-topbar-background: color-mix(in srgb, var(--color-surface-raised) 72%, transparent);
+  --color-top-fade-strong: color-mix(in srgb, var(--color-black) 86%, transparent);
+  --color-top-fade-soft: color-mix(in srgb, var(--color-black) 48%, transparent);
+  --color-star: var(--color-white);
+  --color-star-warm: color-mix(in srgb, var(--color-text) 88%, var(--color-primary));
+  --color-orbit: color-mix(in srgb, var(--color-accent) 68%, transparent);
+  --color-orange: var(--color-primary);
+  --color-orange-hover: var(--color-primary-hover);
   --border-radius-m: .75em;
-  --color-lightgreen: #e6fab9;
-  --color-offwhite: #f0ebe6;
-  --color-darkgrey: #2d2d2d;
-  --color-darkblue: #4b69f0;
-  --color-green: #2d7864;
-  --color-blue: #82a0ff;
-  --color-maroonred: #a0325a;
+  --color-lightgreen: var(--color-accent);
+  --color-offwhite: var(--color-text);
+  --color-darkgrey: var(--color-surface);
+  --color-darkblue: var(--color-primary);
+  --color-green: var(--color-accent);
+  --color-blue: var(--color-primary-hover);
+  --color-maroonred: var(--color-primary);
 
   /* Typography Scale */
   --font-size-tiny: 0.75rem;
@@ -394,9 +468,9 @@ h6,
   backdrop-filter: blur(12px);
   background: linear-gradient(
     180deg,
-    rgba(17, 19, 21, 0.86) 0%,
-    rgba(17, 19, 21, 0.48) 72%,
-    rgba(17, 19, 21, 0) 100%
+    var(--color-top-fade-strong) 0%,
+    var(--color-top-fade-soft) 72%,
+    transparent 100%
   );
 }
 

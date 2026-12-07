@@ -5,8 +5,12 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 70% 48%, rgba(35, 40, 62, 0.3), transparent 58%),
-    #050609;
+    radial-gradient(
+      ellipse at 70% 48%,
+      color-mix(in srgb, var(--color-secondary) 30%, transparent),
+      transparent 58%
+    ),
+    var(--color-black);
 }
 
 .galaxy-stars {
@@ -14,12 +18,12 @@
   inset: -20%;
   opacity: 0.42;
   background-image:
-    radial-gradient(1px 1px at 7% 18%, rgba(255, 255, 255, 0.84) 99%, transparent),
-    radial-gradient(1px 1px at 26% 73%, rgba(255, 255, 255, 0.62) 99%, transparent),
-    radial-gradient(1px 1px at 47% 25%, rgba(255, 255, 255, 0.64) 99%, transparent),
-    radial-gradient(1.5px 1.5px at 72% 14%, rgba(255, 239, 220, 0.82) 99%, transparent),
-    radial-gradient(1px 1px at 89% 62%, rgba(255, 255, 255, 0.58) 99%, transparent),
-    radial-gradient(1px 1px at 61% 87%, rgba(255, 255, 255, 0.6) 99%, transparent);
+    radial-gradient(1px 1px at 7% 18%, color-mix(in srgb, var(--color-star) 84%, transparent) 99%, transparent),
+    radial-gradient(1px 1px at 26% 73%, color-mix(in srgb, var(--color-star) 62%, transparent) 99%, transparent),
+    radial-gradient(1px 1px at 47% 25%, color-mix(in srgb, var(--color-star) 64%, transparent) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 72% 14%, color-mix(in srgb, var(--color-star-warm) 82%, transparent) 99%, transparent),
+    radial-gradient(1px 1px at 89% 62%, color-mix(in srgb, var(--color-star) 58%, transparent) 99%, transparent),
+    radial-gradient(1px 1px at 61% 87%, color-mix(in srgb, var(--color-star) 60%, transparent) 99%, transparent);
   background-size: 470px 390px, 530px 430px, 610px 490px, 730px 570px, 820px 660px, 910px 740px;
 }
 
@@ -32,10 +36,10 @@
   opacity: 0.78;
   transform: translate3d(-50%, -50%, 0) rotate(-23deg);
   background:
-    radial-gradient(ellipse at 51% 49%, rgba(255, 235, 208, 0.3) 0%, rgba(246, 180, 151, 0.16) 12%, transparent 36%),
-    radial-gradient(ellipse at 60% 51%, rgba(109, 119, 170, 0.16) 0%, transparent 38%),
-    radial-gradient(ellipse at 37% 54%, rgba(160, 122, 158, 0.14) 0%, transparent 40%),
-    linear-gradient(168deg, transparent 33%, rgba(108, 121, 164, 0.07) 41%, rgba(211, 190, 188, 0.16) 47%, rgba(246, 215, 187, 0.23) 50%, rgba(192, 154, 168, 0.13) 55%, rgba(93, 107, 151, 0.06) 62%, transparent 70%);
+    radial-gradient(ellipse at 51% 49%, color-mix(in srgb, var(--color-text) 30%, transparent) 0%, color-mix(in srgb, var(--color-primary-hover) 16%, transparent) 12%, transparent 36%),
+    radial-gradient(ellipse at 60% 51%, color-mix(in srgb, var(--color-secondary) 16%, transparent) 0%, transparent 38%),
+    radial-gradient(ellipse at 37% 54%, color-mix(in srgb, var(--color-primary) 14%, transparent) 0%, transparent 40%),
+    linear-gradient(168deg, transparent 33%, color-mix(in srgb, var(--color-secondary) 7%, transparent) 41%, color-mix(in srgb, var(--color-primary-hover) 16%, transparent) 47%, color-mix(in srgb, var(--color-text) 23%, transparent) 50%, color-mix(in srgb, var(--color-accent) 13%, transparent) 55%, color-mix(in srgb, var(--color-secondary) 6%, transparent) 62%, transparent 70%);
   animation: galaxy-drift 100s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -45,8 +49,8 @@
   inset: 0;
   content: "";
   background:
-    linear-gradient(166deg, transparent 43%, rgba(4, 5, 9, 0.18) 47%, rgba(4, 5, 9, 0.42) 49%, rgba(4, 5, 9, 0.12) 52%, transparent 57%),
-    radial-gradient(ellipse at 48% 50%, transparent 0%, rgba(5, 6, 9, 0.05) 44%, rgba(5, 6, 9, 0.3) 100%);
+    linear-gradient(166deg, transparent 43%, color-mix(in srgb, var(--color-black) 18%, transparent) 47%, color-mix(in srgb, var(--color-black) 42%, transparent) 49%, color-mix(in srgb, var(--color-black) 12%, transparent) 52%, transparent 57%),
+    radial-gradient(ellipse at 48% 50%, transparent 0%, color-mix(in srgb, var(--color-black) 5%, transparent) 44%, color-mix(in srgb, var(--color-black) 30%, transparent) 100%);
 }
 
 .galaxy-core {
@@ -60,9 +64,9 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(
     circle,
-    rgba(255, 235, 211, 0.08) 0%,
-    rgba(232, 173, 155, 0.06) 18%,
-    rgba(114, 120, 166, 0.04) 42%,
+    color-mix(in srgb, var(--color-text) 8%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary-hover) 6%, transparent) 18%,
+    color-mix(in srgb, var(--color-secondary) 4%, transparent) 42%,
     transparent 72%
   );
 }
@@ -78,15 +82,15 @@
 
 .galaxy-color-overlay--orange {
   background:
-    radial-gradient(ellipse at 70% 40%, rgba(245, 105, 60, 0.38), transparent 58%),
-    linear-gradient(135deg, rgba(245, 105, 60, 0.12), transparent 65%);
+    radial-gradient(ellipse at 70% 40%, color-mix(in srgb, var(--color-primary) 38%, transparent), transparent 58%),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 65%);
   animation: galaxy-tint-orange 6s ease-in-out infinite;
 }
 
 .galaxy-color-overlay--blue {
   background:
-    radial-gradient(ellipse at 35% 64%, rgba(75, 105, 240, 0.36), transparent 60%),
-    linear-gradient(315deg, rgba(75, 105, 240, 0.12), transparent 65%);
+    radial-gradient(ellipse at 35% 64%, color-mix(in srgb, var(--color-secondary) 36%, transparent), transparent 60%),
+    linear-gradient(315deg, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 65%);
   animation: galaxy-tint-blue 6s ease-in-out infinite;
 }
 
