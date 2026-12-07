@@ -153,7 +153,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
       <a
         href="/home"
         className="brand-logo"
-        aria-label="SecureCDP Logo"
+        aria-label="Manik Prajapati Logo"
         onClick={(event) => handlePageClick(event, "home")}
       >
         <span className="logo-container" ref={logoRef}>
