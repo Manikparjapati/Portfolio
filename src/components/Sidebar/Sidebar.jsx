@@ -212,22 +212,22 @@ const Sidebar = ({ activePage, onNavigate }) => {
       <div className="sidebar-menu-list" id="sidebar-social-links">
         <div className="sidebar-menu">
           <p className="sidebar-menu-label text-size-medium font-family-heading">Social Links</p>
-          <a href="https://instagram.com/yourusername" className="sidebar-menu-link" onClick={closeSocialMenu}>
+          <a href="https://instagram.com/manikprajapati" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><InstagramIcon size={24} /></span>
             <span className="text-size-small">Instagram</span>
           </a>
 
-          <a href="https://github.com/yourusername" className="sidebar-menu-link" onClick={closeSocialMenu}>
+          <a href="https://github.com/manikprajapati" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><GithubIcon size={22} /></span>
             <span className="text-size-small">GitHub</span>
           </a>
 
-          <a href="mailto:you@example.com" className="sidebar-menu-link" onClick={closeSocialMenu}>
+          <a href="mailto:manik.prajapati@example.com" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><Mail size={18} /></span>
             <span className="text-size-small">Email</span>
           </a>
 
-          <a href="tel:+911234567890" className="sidebar-menu-link" onClick={closeSocialMenu}>
+          <a href="tel:+919876543210" className="sidebar-menu-link" onClick={closeSocialMenu}>
             <span className="sidebar-menu-icon"><Phone size={18} /></span>
             <span className="text-size-small">Phone</span>
           </a>
