@@ -17,12 +17,14 @@ import Project from "./pages/Project";
 import "./index.css";
 import "./pages/pages.css";
 
-const pageNames = ["home", "about", "project"];
+const pageNames = ["about", "project"]; // "home" intentionally NOT in pageNames
 
 const getPageFromPath = () => {
   const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  // "/" (root) maps to home; "/home" returns null → stays on current page
+  if (path === "/" || path === "") return "home";
   const page = path.split("/").pop();
-  return pageNames.includes(page) ? page : "home";
+  return pageNames.includes(page) ? page : null;
 };
 
 function App() {
