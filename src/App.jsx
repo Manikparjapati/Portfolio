@@ -254,7 +254,6 @@ function App() {
               {pageComponents[currentPage]}
             </div>
           </ScrollArea>
-          <Footer />
         </div>
       </div>
     </div>
