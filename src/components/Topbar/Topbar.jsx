@@ -34,6 +34,13 @@ const searchItems = [
     target: "freelance-title",
   },
   {
+    title: "My Creative Process",
+    description: "Step-by-step design and development process",
+    keywords: "process understand design develop polish deliver workflow",
+    page: "home",
+    target: "process-title",
+  },
+  {
     title: "About",
     description: "More about my background and approach",
     keywords: "experience values collaboration",

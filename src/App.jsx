@@ -10,6 +10,7 @@ import GalaxyBackground from "./components/GalaxyBackground";
 import Sidebar from "./components/Sidebar/Sidebar";
 import Topbar from "./components/Topbar/Topbar";
 import ScrollArea from "./components/ScrollArea/ScrollArea";
+import Footer from "./components/Footer/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Project from "./pages/Project";
@@ -178,6 +179,7 @@ function App() {
               {pageComponents[currentPage]}
             </div>
           </ScrollArea>
+          {/* <Footer /> */}
         </div>
       </div>
     </div>

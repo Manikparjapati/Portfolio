@@ -231,6 +231,47 @@ const Home = ({ onNavigate }) => {
           </p>
         </article>
       </section>
+
+      <section className="page-view creative-process-section" aria-labelledby="process-title">
+        <header className="creative-process-heading">
+          <p className="page-eyebrow text-size-small text-weight-semibold">
+            Process
+          </p>
+          <h2 id="process-title" className="heading-style-h2">
+            My Creative Process
+          </h2>
+          <p className="page-intro text-size-regular">
+            A step-by-step look at how I take ideas from concept to launch.
+          </p>
+        </header>
+
+        <div className="creative-process-list">
+          <article className="creative-process-step">
+            <h3 className="heading-style-h4">Understand</h3>
+            <p className="text-size-regular">
+              Understanding project goals, requirements, and the overall vision.
+            </p>
+          </article>
+          <article className="creative-process-step">
+            <h3 className="heading-style-h4">Design</h3>
+            <p className="text-size-regular">
+              Planning layouts, visual elements, and user experience.
+            </p>
+          </article>
+          <article className="creative-process-step">
+            <h3 className="heading-style-h4">Develop</h3>
+            <p className="text-size-regular">
+              Turning designs into responsive and interactive websites.
+            </p>
+          </article>
+          <article className="creative-process-step">
+            <h3 className="heading-style-h4">Polish &amp; Deliver</h3>
+            <p className="text-size-regular">
+              Improving animations, responsiveness, and overall performance.
+            </p>
+          </article>
+        </div>
+      </section>
     </>
   );
 };
