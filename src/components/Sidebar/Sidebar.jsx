@@ -183,13 +183,13 @@ const Sidebar = ({ activePage, onNavigate }) => {
             <span className="text-size-small">About</span>
           </a>
           <a
-            href="/project"
-            className={`sidebar-menu-link ${activePage === "project" ? "active" : ""}`}
-            aria-current={activePage === "project" ? "page" : undefined}
-            onClick={(event) => handlePageClick(event, "project")}
+            href="/projects"
+            className={`sidebar-menu-link ${activePage === "projects" ? "active" : ""}`}
+            aria-current={activePage === "projects" ? "page" : undefined}
+            onClick={(event) => handlePageClick(event, "projects")}
           >
             <span className="sidebar-menu-icon"><FolderKanban size={18} /></span>
-            <span className="text-size-small">Project</span>
+            <span className="text-size-small">Projects</span>
           </a>
           <button
             ref={menuButtonRef}

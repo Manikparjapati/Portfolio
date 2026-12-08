@@ -1,10 +1,14 @@
 import { useEffect } from "react";
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import "./pages.css";
 
 const NotFound = ({ onNavigate }) => {
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = "Page Not Found | Manik Prajapati";
+    return () => {
+      document.title = previousTitle;
+    };
   }, []);
 
   const handleHomeClick = (event) => {

@@ -51,7 +51,7 @@ const searchItems = [
     title: "Projects",
     description: "Portfolio projects and experiments",
     keywords: "work builds case studies",
-    page: "project",
+    page: "projects",
     target: "page-title",
   },
 ];

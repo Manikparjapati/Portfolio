@@ -13,7 +13,7 @@ const Home = ({ onNavigate }) => {
     }
 
     event.preventDefault();
-    onNavigate("project");
+    onNavigate("projects");
   };
 
   return (
@@ -28,8 +28,8 @@ const Home = ({ onNavigate }) => {
           </h1>
           <p className="home-hero-description text-size-medium">
             I build modern, responsive, and interactive websites that combine
-            clean code with creative design. I specialize in frontend development,
-            smooth animations, and engaging user experiences.
+            clean code with creative design. I specialize in frontend
+            development, smooth animations, and engaging user experiences.
           </p>
           <p className="home-hero-tagline text-size-large font-family-heading">
             Turning creative ideas into meaningful digital experiences.
@@ -43,7 +43,7 @@ const Home = ({ onNavigate }) => {
           <div className="home-hero-actions">
             <a
               className="hero-button hero-button-primary text-size-small text-weight-bold"
-              href="/project"
+              href="/projects"
               onClick={handleWorkNavigation}
             >
               Explore My Work
@@ -79,7 +79,11 @@ const Home = ({ onNavigate }) => {
           <div className="home-about-art" aria-hidden="true">
             <div className="about-art-window">
               <div className="about-art-toolbar">
-                <span className="about-art-dots"><i></i><i></i><i></i></span>
+                <span className="about-art-dots">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
                 <span>creative / studio</span>
                 <span className="about-art-arrow">↗</span>
               </div>
@@ -114,9 +118,9 @@ const Home = ({ onNavigate }) => {
                 visually appealing, interactive, and user-friendly websites.
               </p>
               <p className="text-size-regular">
-                I started my freelancing journey in 2023, working on web development
-                projects and continuously improving my skills through real-world
-                experience.
+                I started my freelancing journey in 2023, working on web
+                development projects and continuously improving my skills
+                through real-world experience.
               </p>
               <p className="text-size-regular">
                 I enjoy transforming creative designs into functional websites
@@ -156,8 +160,8 @@ const Home = ({ onNavigate }) => {
               </p>
             </header>
             <p className="text-size-regular">
-              I&apos;m always excited to learn new technologies, explore creative
-              ideas, and build digital experiences that make an impact.
+              I&apos;m always excited to learn new technologies, explore
+              creative ideas, and build digital experiences that make an impact.
             </p>
           </article>
         </div>
@@ -232,7 +236,10 @@ const Home = ({ onNavigate }) => {
         </article>
       </section>
 
-      <section className="page-view creative-process-section" aria-labelledby="process-title">
+      <section
+        className="page-view creative-process-section"
+        aria-labelledby="process-title"
+      >
         <header className="creative-process-heading">
           <p className="page-eyebrow text-size-small text-weight-semibold">
             Process

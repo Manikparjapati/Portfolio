@@ -10,7 +10,6 @@ import GalaxyBackground from "./components/GalaxyBackground";
 import Sidebar from "./components/Sidebar/Sidebar";
 import Topbar from "./components/Topbar/Topbar";
 import ScrollArea from "./components/ScrollArea/ScrollArea";
-import Footer from "./components/Footer/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Project from "./pages/Project";
@@ -18,72 +17,61 @@ import NotFound from "./pages/NotFound";
 import "./index.css";
 import "./pages/pages.css";
 
-const pageNames = ["about", "project"]; // "home" intentionally NOT in pageNames
-
-const getPageFromPath = (pathname = window.location.pathname) => {
-  const path = pathname.replace(/\/+$/, "").toLowerCase();
-  // "/" (root) maps to home; "/home" returns null → will be redirected
-  if (path === "/" || path === "") return "home";
-  const page = path.split("/").pop();
-  // Only return valid pages; unknown paths return null for 404
-  return pageNames.includes(page) ? page : null;
+const ROUTES = {
+  "/": "home",
+  "/about": "about",
+  "/projects": "projects",
 };
 
-// Handle GitHub Pages SPA redirect from 404.html
-// URL format: /?/about or /?/project etc.
-const handleGhPagesRedirect = () => {
-  const search = window.location.search;
-  if (search.startsWith("?/")) {
-    const path = search.slice(2); // Remove "?/"
-    const cleanPath = path.replace(/~and~/g, "&").replace(/\/$/, "");
-    if (cleanPath) {
-      // Replace the URL without adding to history
-      window.history.replaceState({ page: cleanPath }, "", `/${cleanPath}`);
-      return cleanPath;
-    }
+const VALID_PAGES = new Set([...Object.values(ROUTES), "not-found"]);
+
+const getPageFromPath = (pathname = window.location.pathname) => {
+  const normalizedPath = `/${pathname.replace(/^\/+|\/+$/g, "").toLowerCase()}`;
+  return ROUTES[normalizedPath] ?? null;
+};
+
+// Parse GitHub Pages SPA redirect from 404.html (e.g. /?/about or /?/invalid/slug)
+const parseGhPagesRedirect = (search = window.location.search) => {
+  if (!search.startsWith("?/")) {
+    return null;
   }
-  return null;
+
+  const [rawPath = "", ...queryParts] = search
+    .slice(2)
+    .split("&")
+    .map((segment) => segment.replace(/~and~/g, "&"));
+
+  const cleanPath = rawPath.replace(/^\/+|\/+$/g, "");
+  const pathname = cleanPath ? `/${cleanPath}` : "/";
+  const query = queryParts.filter(Boolean).join("&");
+  const url = `${pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+
+  return { pathname, url };
+};
+
+const resolveInitialPage = () => {
+  const redirect = parseGhPagesRedirect();
+  const pathname = redirect ? redirect.pathname : window.location.pathname;
+  return getPageFromPath(pathname) ?? "not-found";
 };
 
 function App() {
-  // Handle GitHub Pages SPA redirect on initial load
-  const [ghPagesRedirect, setGhPagesRedirect] = useState(null);
-
-  useEffect(() => {
-    const redirectedPath = handleGhPagesRedirect();
-    if (redirectedPath) {
-      setGhPagesRedirect(redirectedPath);
-    }
-  }, []);
-
-  // Use redirected path if available, otherwise use normal path
-  const effectivePath = ghPagesRedirect || window.location.pathname;
-  const initialPage = ghPagesRedirect ? getPageFromPath(ghPagesRedirect) : getPageFromPath();
-  const rawPath = effectivePath.replace(/\/+$/, "").toLowerCase();
-
-  // If user directly visits /home, redirect to /
-  // This ensures home is ONLY accessible at "/" root URL
-  // For other unknown paths, we'll show 404 page
-  useEffect(() => {
-    if (!initialPage && rawPath !== "/" && rawPath !== "") {
-      // Check if it's /home specifically - redirect to /
-      if (rawPath === "home") {
-        window.history.replaceState({ page: "home" }, "", "/");
-      }
-      // For other unknown paths, we keep the URL and show 404
-    }
-  }, [initialPage, rawPath]);
-
-  // Determine the page to show: initialPage if valid, "not-found" if invalid, "home" as fallback
-  const displayPage = initialPage || (rawPath !== "/" && rawPath !== "" ? "not-found" : "home");
-  const [currentPage, setCurrentPage] = useState(displayPage);
+  const [currentPage, setCurrentPage] = useState(resolveInitialPage);
   const transitionRef = useRef(null);
   const fadeInRef = useRef(false);
   const pendingSearchTargetRef = useRef(null);
 
+  // Clean up GitHub Pages 404.html query-string URL once on mount
+  useEffect(() => {
+    const redirect = parseGhPagesRedirect();
+    if (redirect) {
+      const page = getPageFromPath(redirect.pathname) ?? "not-found";
+      window.history.replaceState({ page }, "", redirect.url);
+    }
+  }, []);
+
   const transitionToPage = useCallback((page, updateHistory = true) => {
-    const validPages = [...pageNames, "home", "not-found"]; // home and not-found are valid for transitions
-    if (!validPages.includes(page) || page === currentPage) {
+    if (!VALID_PAGES.has(page) || page === currentPage) {
       return;
     }
 
@@ -101,7 +89,7 @@ function App() {
     }
 
     const showPage = () => {
-      // Home page uses "/" path, others use "/about", "/project"
+      // Home page uses "/" path, others use "/about", "/projects"
       // not-found keeps the current URL (unknown path) without changing it
       if (page === "not-found") {
         // Don't change URL for 404 page - keep the unknown path
@@ -177,29 +165,15 @@ function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      const page = getPageFromPath();
-      const rawPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
-      // If page is valid, transition to it
-      if (page) {
-        transitionToPage(page, false);
-      } else if (rawPath !== "/" && rawPath !== "") {
-        // Unknown path - show 404 page without changing URL
-        const displayPage = "not-found";
-        if (displayPage !== currentPage) {
-          fadeInRef.current = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          setCurrentPage(displayPage);
-        }
-      } else {
-        // Root path - show home
-        transitionToPage("home", false);
-      }
+      const page = getPageFromPath() ?? "not-found";
+      transitionToPage(page, false);
     };
     window.addEventListener("popstate", handlePopState);
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
     };
-  }, [transitionToPage, currentPage]);
+  }, [transitionToPage]);
 
   useEffect(
     () => () => {
@@ -234,7 +208,7 @@ function App() {
   const pageComponents = {
     home: <Home onNavigate={navigateToPage} />,
     about: <About />,
-    project: <Project />,
+    projects: <Project />,
     "not-found": <NotFound onNavigate={navigateToPage} />,
   };
 
