@@ -151,7 +151,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
         className={`sidebar${isSocialMenuOpen ? " has-social-menu-open" : ""}`}
       >
       <a
-        href="/home"
+        href="/"
         className="brand-logo"
         aria-label="Manik Prajapati Logo"
         onClick={(event) => handlePageClick(event, "home")}
@@ -165,7 +165,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
         <div className="sidebar-menu">
           <p className="sidebar-menu-label text-size-medium font-family-heading">Navigations</p>
           <a
-            href="/home"
+            href="/"
             className={`sidebar-menu-link ${activePage === "home" ? "active" : ""}`}
             aria-current={activePage === "home" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "home")}

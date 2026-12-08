@@ -28,13 +28,25 @@ const getPageFromPath = () => {
 };
 
 function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromPath);
+  const initialPage = getPageFromPath();
+  const rawPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+
+  // If user directly visits /home (or any unknown path), redirect to /
+  // This ensures home is ONLY accessible at "/" root URL
+  useEffect(() => {
+    if (!initialPage && rawPath !== "/" && rawPath !== "") {
+      window.history.replaceState({ page: "home" }, "", "/");
+    }
+  }, [initialPage, rawPath]);
+
+  const [currentPage, setCurrentPage] = useState(initialPage || "home");
   const transitionRef = useRef(null);
   const fadeInRef = useRef(false);
   const pendingSearchTargetRef = useRef(null);
 
   const transitionToPage = useCallback((page, updateHistory = true) => {
-    if (!pageNames.includes(page) || page === currentPage) {
+    const validPages = [...pageNames, "home"]; // home is valid for transitions even though not in URL
+    if (!validPages.includes(page) || page === currentPage) {
       return;
     }
 
@@ -52,7 +64,8 @@ function App() {
     }
 
     const showPage = () => {
-      const path = `/${page}`;
+      // Home page uses "/" path, others use "/about", "/project"
+      const path = page === "home" ? "/" : `/${page}`;
       if (updateHistory && window.location.pathname !== path) {
         window.history.pushState({ page }, "", path);
       }
@@ -120,7 +133,9 @@ function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      transitionToPage(getPageFromPath(), false);
+      const page = getPageFromPath();
+      // If page is null (e.g., /home), don't transition - stay on current page
+      if (page) transitionToPage(page, false);
     };
     window.addEventListener("popstate", handlePopState);
 

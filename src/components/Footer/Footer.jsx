@@ -98,7 +98,7 @@ const Footer = () => {
     <footer className="footer" role="contentinfo">
       <div className="footer-content">
         <div className="footer-brand">
-          <a href="/home" className="footer-logo" aria-label="Manik Prajapati - Home">
+          <a href="/" className="footer-logo" aria-label="Manik Prajapati - Home">
             <span className="footer-logo-container" ref={logoRef}>
               <img
                 src={`${import.meta.env.BASE_URL}Logo.svg`}
