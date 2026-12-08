@@ -1,0 +1,3 @@
+- [sidebar-width-reduced](file.md) — Changed --sidebar-width from 16rem to 12rem in src/index.css
+- [font-optimization-block](file.md) — Changed all font-display from swap to block in src/index.css @font-face declarations to prevent late-load flash  
+- [sidebar-logo-hide-short-viewport](file.md) — Added @media (min-width: 641px) and (max-height: 680px) rule in src/components/Sidebar/sidebar.css to hide .brand-logo when viewport height is small on desktop/tablet
