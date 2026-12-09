@@ -126,7 +126,9 @@ const ScrollArea = ({ children }) => {
     <div className="scroll-area">
       <main
         ref={contentRef}
+        id="main-content"
         className="main-wrapper"
+        aria-label="Main content"
         onScroll={handleScroll}
         tabIndex={0}
       >

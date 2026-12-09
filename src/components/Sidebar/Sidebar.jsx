@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import "./sidebar.css";
-import logo from "./../../../public/Logo.svg";
 import { gsap } from "gsap";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import {
@@ -53,7 +52,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
     let cancelled = false;
 
     const loadLogo = async () => {
-      const response = await fetch(logo);
+      const response = await fetch(`${import.meta.env.BASE_URL}Logo.svg`);
       if (!response.ok) {
         throw new Error(`Failed to load sidebar logo: ${response.status}`);
       }
@@ -136,6 +135,11 @@ const Sidebar = ({ activePage, onNavigate }) => {
 
   const closeSocialMenu = () => setIsSocialMenuOpen(false);
 
+  const handlePlaceholderSocialClick = (event) => {
+    event.preventDefault();
+    closeSocialMenu();
+  };
+
   return (
     <>
       {isSocialMenuOpen && (
@@ -149,19 +153,20 @@ const Sidebar = ({ activePage, onNavigate }) => {
       )}
       <aside
         className={`sidebar${isSocialMenuOpen ? " has-social-menu-open" : ""}`}
+        aria-label="Sidebar"
       >
       <a
         href="/"
         className="brand-logo"
-        aria-label="Manik Prajapati Logo"
+        aria-label="Manik Prajapati — Go to home"
         onClick={(event) => handlePageClick(event, "home")}
       >
         <span className="logo-container" ref={logoRef}>
-          <img src={logo} alt="" className="logo-img" />
+          <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="" className="logo-img" />
         </span>
       </a>
 
-      <div className="sidebar-menu-list">
+      <nav className="sidebar-menu-list" aria-label="Primary navigation">
         <div className="sidebar-menu">
           <p className="sidebar-menu-label text-size-medium font-family-heading">Navigations</p>
           <a
@@ -170,7 +175,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
             aria-current={activePage === "home" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "home")}
           >
-            <span className="sidebar-menu-icon"><House size={18} /></span>
+            <span className="sidebar-menu-icon"><House size={18} aria-hidden="true" /></span>
             <span className="text-size-small">Home</span>
           </a>
           <a
@@ -179,7 +184,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
             aria-current={activePage === "about" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "about")}
           >
-            <span className="sidebar-menu-icon"><UserRound size={18} /></span>
+            <span className="sidebar-menu-icon"><UserRound size={18} aria-hidden="true" /></span>
             <span className="text-size-small">About</span>
           </a>
           <a
@@ -188,7 +193,7 @@ const Sidebar = ({ activePage, onNavigate }) => {
             aria-current={activePage === "projects" ? "page" : undefined}
             onClick={(event) => handlePageClick(event, "projects")}
           >
-            <span className="sidebar-menu-icon"><FolderKanban size={18} /></span>
+            <span className="sidebar-menu-icon"><FolderKanban size={18} aria-hidden="true" /></span>
             <span className="text-size-small">Projects</span>
           </a>
           <button
@@ -201,38 +206,38 @@ const Sidebar = ({ activePage, onNavigate }) => {
             onClick={() => setIsSocialMenuOpen((isOpen) => !isOpen)}
           >
             <span className="sidebar-menu-icon">
-              {isSocialMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {isSocialMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </span>
             <span className="text-size-small">
               {isSocialMenuOpen ? "Close" : "Menu"}
             </span>
           </button>
         </div>
-      </div>
-      <div className="sidebar-menu-list" id="sidebar-social-links">
+      </nav>
+      <nav className="sidebar-menu-list" id="sidebar-social-links" aria-label="Social links">
         <div className="sidebar-menu">
           <p className="sidebar-menu-label text-size-medium font-family-heading">Social Links</p>
-          <a href="#" className="sidebar-menu-link" onClick={closeSocialMenu}>
-            <span className="sidebar-menu-icon"><InstagramIcon size={24} /></span>
+          <a href="#instagram" className="sidebar-menu-link" onClick={handlePlaceholderSocialClick}>
+            <span className="sidebar-menu-icon"><InstagramIcon size={24} aria-hidden="true" /></span>
             <span className="text-size-small">Instagram</span>
           </a>
 
-          <a href="#" className="sidebar-menu-link" onClick={closeSocialMenu}>
-            <span className="sidebar-menu-icon"><GithubIcon size={22} /></span>
+          <a href="#github" className="sidebar-menu-link" onClick={handlePlaceholderSocialClick}>
+            <span className="sidebar-menu-icon"><GithubIcon size={22} aria-hidden="true" /></span>
             <span className="text-size-small">GitHub</span>
           </a>
 
-          <a href="#" className="sidebar-menu-link" onClick={closeSocialMenu}>
-            <span className="sidebar-menu-icon"><Mail size={18} /></span>
+          <a href="#email" className="sidebar-menu-link" onClick={handlePlaceholderSocialClick}>
+            <span className="sidebar-menu-icon"><Mail size={18} aria-hidden="true" /></span>
             <span className="text-size-small">Email</span>
           </a>
 
-          <a href="#" className="sidebar-menu-link" onClick={closeSocialMenu}>
-            <span className="sidebar-menu-icon"><Phone size={18} /></span>
+          <a href="#phone" className="sidebar-menu-link" onClick={handlePlaceholderSocialClick}>
+            <span className="sidebar-menu-icon"><Phone size={18} aria-hidden="true" /></span>
             <span className="text-size-small">Phone</span>
           </a>
         </div>
-      </div>
+      </nav>
     </aside>
     </>
   );

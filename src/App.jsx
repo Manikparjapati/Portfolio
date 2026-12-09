@@ -10,12 +10,46 @@ import GalaxyBackground from "./components/GalaxyBackground";
 import Sidebar from "./components/Sidebar/Sidebar";
 import Topbar from "./components/Topbar/Topbar";
 import ScrollArea from "./components/ScrollArea/ScrollArea";
+import Footer from "./components/Footer/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Project from "./pages/Project";
 import NotFound from "./pages/NotFound";
 import "./index.css";
 import "./pages/pages.css";
+
+const SITE_URL = "https://manikprajapati.github.io";
+
+const PAGE_SEO = {
+  home: {
+    title: "Manik Prajapati | Creative Frontend Developer & Web Designer",
+    description:
+      "I build modern, responsive, and interactive websites. Specializing in React, GSAP animations, and creative frontend development. Available for freelance projects.",
+    path: "/",
+    robots: "index, follow",
+  },
+  about: {
+    title: "About | Manik Prajapati",
+    description:
+      "Learn more about Manik Prajapati, a Creative Frontend Developer & Web Designer crafting interactive and responsive web experiences.",
+    path: "/about",
+    robots: "index, follow",
+  },
+  projects: {
+    title: "Projects | Manik Prajapati",
+    description:
+      "Explore frontend development projects, interactive interfaces, and creative web experiments by Manik Prajapati.",
+    path: "/projects",
+    robots: "index, follow",
+  },
+  "not-found": {
+    title: "Page Not Found | Manik Prajapati",
+    description:
+      "The requested page could not be found on Manik Prajapati's portfolio.",
+    path: null,
+    robots: "noindex, nofollow",
+  },
+};
 
 const ROUTES = {
   "/": "home",
@@ -69,6 +103,31 @@ function App() {
       window.history.replaceState({ page }, "", redirect.url);
     }
   }, []);
+
+  // Synchronize document title and SEO meta tags per active route
+  useEffect(() => {
+    const seo = PAGE_SEO[currentPage] ?? PAGE_SEO.home;
+    const canonicalUrl = seo.path
+      ? `${SITE_URL}${seo.path}`
+      : `${SITE_URL}${window.location.pathname}`;
+
+    document.title = seo.title;
+
+    const setMeta = (selector, attr, value) => {
+      document.querySelector(selector)?.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="title"]', "content", seo.title);
+    setMeta('meta[name="description"]', "content", seo.description);
+    setMeta('meta[name="robots"]', "content", seo.robots);
+    setMeta('link[rel="canonical"]', "href", canonicalUrl);
+    setMeta('meta[property="og:title"]', "content", seo.title);
+    setMeta('meta[property="og:description"]', "content", seo.description);
+    setMeta('meta[property="og:url"]', "content", canonicalUrl);
+    setMeta('meta[name="twitter:title"]', "content", seo.title);
+    setMeta('meta[name="twitter:description"]', "content", seo.description);
+    setMeta('meta[name="twitter:url"]', "content", canonicalUrl);
+  }, [currentPage]);
 
   const transitionToPage = useCallback((page, updateHistory = true) => {
     if (!VALID_PAGES.has(page) || page === currentPage) {
@@ -214,6 +273,9 @@ function App() {
 
   return (
     <div className="app-container">
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <GalaxyBackground />
       <div className="page-wrapper">
         <Sidebar activePage={currentPage} onNavigate={navigateToPage} />
@@ -226,6 +288,7 @@ function App() {
             />
             <div className="page-transition-content">
               {pageComponents[currentPage]}
+              <Footer onNavigate={navigateToPage} />
             </div>
           </ScrollArea>
         </div>

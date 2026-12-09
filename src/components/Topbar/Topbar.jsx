@@ -60,16 +60,25 @@ const Topbar = ({ currentPage, onNavigate }) => {
   const searchInputRef = useRef(null);
   const [query, setQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const today = new Date();
-  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(today);
-  const date = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }).format(today);
-  const searchShortcut = /Mac|iPhone|iPad/.test(navigator.platform)
-    ? "⌘K"
-    : "Ctrl K";
+  const [activeIndex, setActiveIndex] = useState(-1);
+
+  const { weekday, date } = useMemo(() => {
+    const today = new Date();
+    return {
+      weekday: new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(today),
+      date: new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }).format(today),
+    };
+  }, []);
+
+  const searchShortcut = useMemo(() => {
+    const platform =
+      navigator.userAgentData?.platform ?? navigator.platform ?? "";
+    return /Mac|iPhone|iPad/i.test(platform) ? "⌘K" : "Ctrl K";
+  }, []);
 
   const searchResults = useMemo(() => {
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -86,6 +95,16 @@ const Topbar = ({ currentPage, onNavigate }) => {
       .slice(0, 5);
   }, [query]);
 
+  const isDropdownOpen = isSearchFocused && Boolean(query.trim());
+  const highlightedIndex =
+    isDropdownOpen && searchResults.length
+      ? Math.min(activeIndex, searchResults.length - 1)
+      : -1;
+  const activeOptionId =
+    highlightedIndex >= 0
+      ? `portfolio-search-option-${highlightedIndex}`
+      : undefined;
+
   useEffect(() => {
     const handleShortcut = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -101,20 +120,47 @@ const Topbar = ({ currentPage, onNavigate }) => {
   const selectSearchResult = (result) => {
     onNavigate(result.page, result.target);
     setQuery("");
+    setActiveIndex(-1);
     setIsSearchFocused(false);
     searchInputRef.current?.blur();
   };
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
-    if (searchResults[0]) {
-      selectSearchResult(searchResults[0]);
+    const target =
+      highlightedIndex >= 0 ? searchResults[highlightedIndex] : searchResults[0];
+    if (target) {
+      selectSearchResult(target);
     }
   };
 
   const handleSearchBlur = (event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) {
       setIsSearchFocused(false);
+      setActiveIndex(-1);
+    }
+  };
+
+  const handleInputKeyDown = (event) => {
+    if (event.key === "Escape") {
+      setIsSearchFocused(false);
+      setActiveIndex(-1);
+      searchInputRef.current?.blur();
+      return;
+    }
+
+    if (!isDropdownOpen || !searchResults.length) {
+      return;
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % searchResults.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((prev) =>
+        prev <= 0 ? searchResults.length - 1 : prev - 1,
+      );
     }
   };
 
@@ -133,24 +179,25 @@ const Topbar = ({ currentPage, onNavigate }) => {
             id="portfolio-search"
             className="text-size-small"
             type="search"
+            role="combobox"
             autoComplete="off"
             placeholder="Search anything..."
             aria-label="Search portfolio"
             aria-autocomplete="list"
             aria-controls="portfolio-search-results"
-            aria-expanded={isSearchFocused && Boolean(query.trim())}
+            aria-expanded={isDropdownOpen}
+            aria-activedescendant={activeOptionId}
+            value={query}
             onFocus={() => setIsSearchFocused(true)}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setIsSearchFocused(false);
-                searchInputRef.current?.blur();
-              }
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(-1);
             }}
+            onKeyDown={handleInputKeyDown}
           />
-          <kbd className="text-size-tiny">{searchShortcut}</kbd>
+          <kbd className="text-size-tiny" aria-hidden="true">{searchShortcut}</kbd>
         </label>
-        {isSearchFocused && query.trim() && (
+        {isDropdownOpen && (
           <div
             className="topbar-search-results"
             id="portfolio-search-results"
@@ -158,11 +205,13 @@ const Topbar = ({ currentPage, onNavigate }) => {
             aria-label={`Search results for ${query}`}
           >
             {searchResults.length ? (
-              searchResults.map((result) => (
+              searchResults.map((result, index) => (
                 <button
-                  className="topbar-search-result"
+                  id={`portfolio-search-option-${index}`}
+                  className={`topbar-search-result${highlightedIndex === index ? " is-active" : ""}`}
                   type="button"
                   role="option"
+                  aria-selected={highlightedIndex === index}
                   aria-current={result.page === currentPage ? "page" : undefined}
                   key={`${result.page}-${result.target}`}
                   onClick={() => selectSearchResult(result)}
@@ -189,19 +238,15 @@ const Topbar = ({ currentPage, onNavigate }) => {
 
       <div className="topbar-actions">
         <ThemePicker />
-        {/* <button
-          className="topbar-button topbar-notifications"
-          type="button"
-          aria-label="Notifications, 3 unread"
-        >
-          <Bell size={18} />
-          <span className="notification-count">3</span>
-        </button> */}
       </div>
 
-      <button className="topbar-profile font-family-heading" type="button" aria-label="Amelia Hart, Sales Director">
+      <div
+        className="topbar-profile font-family-heading"
+        title="Manik Prajapati"
+        aria-label="Manik Prajapati"
+      >
         <span className="profile-avatar text-size-small text-weight-semibold">MP</span>
-      </button>
+      </div>
     </header>
   );
 };

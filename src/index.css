@@ -1,4 +1,4 @@
-/* SecureCDP Style Guide - CSS Implementation */
+/* Portfolio Global Styles & Design Tokens */
 /* ============================================================ */
 /* FONT CONFIGURATION */
 /* ============================================================ */
@@ -8,6 +8,14 @@
   font-family: 'Monasans';
   src: url('/fonts/MonaSans-Regular.ttf') format('truetype');
   font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Monasans';
+  src: url('/fonts/MonaSans-Medium.ttf') format('truetype');
+  font-weight: 500;
   font-style: normal;
   font-display: block;
 }
@@ -117,6 +125,26 @@ a{
   text-decoration:none;
 }
 
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-border-bright);
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
 /* ============================================================ */
 /* LAYOUT CONTAINERS */
 /* ============================================================ */
@@ -146,6 +174,16 @@ a{
   position:relative;
   flex:1;
   min-width:0;
+}
+
+.page-transition-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.page-transition-content > .page-view {
+  width: 100%;
 }
 
 @media (max-width: 640px) {
@@ -299,10 +337,6 @@ a{
 
 .font-family-mono {
   font-family: "Courier New", Courier, monospace;
-}
-
-.font-inter {
-  font-family: "Inter", Arial, sans-serif;
 }
 
 .font-kanas {
@@ -502,8 +536,4 @@ h6,
     var(--color-top-fade-soft) 72%,
     transparent 100%
   );
-}
-
-.font-family-heading {
-  font-family: "New Kansas", sans-serif;
 }

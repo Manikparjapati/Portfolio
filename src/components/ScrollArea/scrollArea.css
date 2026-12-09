@@ -16,6 +16,11 @@
   -ms-overflow-style: none;
 }
 
+.main-wrapper:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
 .main-wrapper::-webkit-scrollbar {
   display: none;
 }

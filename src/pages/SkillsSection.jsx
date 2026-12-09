@@ -118,7 +118,10 @@ const SkillsSection = () => {
       setWallSize(getWallSize());
     };
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.clearTimeout(suppressClickTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -413,6 +416,7 @@ const SkillsSection = () => {
         <div
           className="gravity-card glass-card"
           ref={cardRef}
+          style={{ "--gravity-icon-size": `${iconSize}px` }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={finishDrag}
@@ -434,7 +438,15 @@ const SkillsSection = () => {
               }}
               onClick={handleIconClick}
             >
-              <img src={technology.logo} alt="" draggable="false" loading="lazy" />
+              <img
+                src={technology.logo}
+                alt=""
+                width={iconSize}
+                height={iconSize}
+                draggable="false"
+                decoding="async"
+                loading="lazy"
+              />
             </a>
           ))}
         </div>

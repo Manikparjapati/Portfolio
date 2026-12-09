@@ -18,7 +18,7 @@ const getPaletteStyle = (colors) =>
 
 const ThemePicker = () => {
   const triggerRef = useRef(null);
-  const selectedOptionRef = useRef(null);
+  const optionRefs = useRef([]);
   const [selectedThemeId, setSelectedThemeId] = useState(getStoredThemeId);
   const [previewThemeId, setPreviewThemeId] = useState(null);
   const [pickerPosition, setPickerPosition] = useState(null);
@@ -35,7 +35,8 @@ const ThemePicker = () => {
       return undefined;
     }
 
-    selectedOptionRef.current?.focus();
+    const selectedIndex = themes.findIndex((t) => t.id === selectedThemeId);
+    optionRefs.current[selectedIndex >= 0 ? selectedIndex : 0]?.focus();
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setPickerPosition(null);
@@ -46,7 +47,7 @@ const ThemePicker = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [pickerPosition]);
+  }, [pickerPosition, selectedThemeId]);
 
   const openPicker = () => {
     if (pickerPosition) {
@@ -77,7 +78,11 @@ const ThemePicker = () => {
     setPickerPosition(null);
     setPreviewThemeId(null);
     triggerRef.current?.focus();
-    localStorage.setItem("portfolio-theme", theme.id);
+    try {
+      localStorage.setItem("portfolio-theme", theme.id);
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
     applyTheme(theme.id);
     setSelectedThemeId(theme.id);
   };
@@ -85,6 +90,20 @@ const ThemePicker = () => {
   const closePicker = () => {
     setPickerPosition(null);
     setPreviewThemeId(null);
+  };
+
+  const handleOptionKeyDown = (event, index) => {
+    let nextIndex = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (index + 1) % themes.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (index - 1 + themes.length) % themes.length;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      optionRefs.current[nextIndex]?.focus();
+    }
   };
 
   return (
@@ -118,8 +137,11 @@ const ThemePicker = () => {
               role="dialog"
               aria-label="Choose a color theme"
               onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) {
-                  setPreviewThemeId(null);
+                if (
+                  !event.currentTarget.contains(event.relatedTarget) &&
+                  event.relatedTarget !== triggerRef.current
+                ) {
+                  closePicker();
                 }
               }}
               style={{
@@ -141,7 +163,9 @@ const ThemePicker = () => {
                 return (
                   <button
                     key={theme.id}
-                    ref={isSelected ? selectedOptionRef : undefined}
+                    ref={(el) => {
+                      optionRefs.current[index] = el;
+                    }}
                     className={`theme-picker-option${isSelected ? " is-selected" : ""}`}
                     type="button"
                     aria-label={`${theme.name} theme${isSelected ? ", selected" : ""}`}
@@ -156,6 +180,7 @@ const ThemePicker = () => {
                     }}
                     onMouseEnter={() => setPreviewThemeId(theme.id)}
                     onFocus={() => setPreviewThemeId(theme.id)}
+                    onKeyDown={(event) => handleOptionKeyDown(event, index)}
                     onClick={() => chooseTheme(theme)}
                   />
                 );

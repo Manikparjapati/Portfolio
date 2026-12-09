@@ -102,8 +102,12 @@ const getContrastRatio = (first, second) => {
 export const getTheme = (themeId) => themeById.get(themeId);
 
 export const getStoredThemeId = () => {
-  const savedTheme = window.localStorage.getItem("portfolio-theme");
-  return themeById.has(savedTheme) ? savedTheme : DEFAULT_THEME_ID;
+  try {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    return themeById.has(savedTheme) ? savedTheme : DEFAULT_THEME_ID;
+  } catch {
+    return DEFAULT_THEME_ID;
+  }
 };
 
 export const applyTheme = (themeId) => {
@@ -128,4 +132,9 @@ export const applyTheme = (themeId) => {
       : white;
   document.documentElement.style.setProperty("--color-on-primary", textColor);
   document.documentElement.dataset.theme = theme.id;
+
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute("content", theme.colors[0]);
+  }
 };
